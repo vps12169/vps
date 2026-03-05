@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Navy | भारतीय नौसेना | Official Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-dark: #001f3f;
+            --navy-blue: #003d82;
+            --navy-light: #0056b3;
+            --gold: #d4af37;
+            --gold-light: #f4d03f;
+            --white: #ffffff;
+            --gray-light: #f8f9fa;
+            --gray-medium: #e9ecef;
+            --gray-dark: #6c757d;
+            --orange: #ff9933;
+            --green: #138808;
+            --text-primary: #212529;
+            --text-secondary: #495057;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: linear-gradient(90deg, var(--orange) 0%, var(--white) 33.33%, var(--green) 66.66%, var(--white) 100%);
+            height: 4px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--navy-dark);
+            color: var(--white);
+            padding: 0.8rem 0;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-links {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.85rem;
+        }
+
+        .header-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .header-links a:hover {
+            color: var(--gold-light);
+        }
+
+        /* Main Header */
+        .main-header {
+            background: var(--white);
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .emblem {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .emblem-circle {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--navy-blue), var(--navy-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--gold);
+            box-shadow: 0 4px 15px rgba(0, 61, 130, 0.3);
+            position: relative;
+        }
+
+        .emblem-circle::before {
+            content: '⚓';
+            font-size: 2.5rem;
+            color: var(--gold);
+            animation: gentle-float 3s ease-in-out infinite;
+        }
+
+        @keyframes gentle-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .emblem-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-title {
+            font-family: 'Merriweather', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--navy-dark);
+            line-height: 1.2;
+            letter-spacing: 0.02em;
+        }
+
+        .site-title-hindi {
+            font-size: 1.1rem;
+            color: var(--navy-blue);
+            font-weight: 600;
+            margin-top: 0.2rem;
+        }
+
+        .motto {
+            text-align: right;
+            font-family: 'Merriweather', serif;
+        }
+
+        .motto-sanskrit {
+            font-size: 1.3rem;
+            color: var(--navy-blue);
+            font-weight: 700;
+            font-style: italic;
+        }
+
+        .motto-english {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.3rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--navy-blue);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            justify-content: space-between;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 1.2rem 1.5rem;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--navy-light);
+        }
+
+        .nav-links a:hover::after {
+            width: 80%;
+        }
+
+        /* Hero Slider */
+        .hero-slider {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            background: var(--navy-dark);
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(0, 31, 63, 0.9) 0%, rgba(0, 31, 63, 0.4) 100%);
+            display: flex;
+            align-items: center;
+        }
+
+        .slide-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            color: var(--white);
+            width: 100%;
+        }
+
+        .slide-label {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            border-left: 4px solid var(--gold);
+            padding: 0.5rem 1.5rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .slide h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            max-width: 700px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide-bg-1 {
+            background-image: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-blue) 100%);
+        }
+
+        .slide-bg-2 {
+            background-image: linear-gradient(45deg, #001f3f 0%, #003d82 50%, #0056b3 100%);
+        }
+
+        .slide-bg-3 {
+            background-image: radial-gradient(circle at 30% 50%, var(--navy-blue), var(--navy-dark));
+        }
+
+        /* Wave decoration */
+        .wave-decoration {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0 C150,100 350,0 600,50 C850,100 1050,0 1200,50 L1200,120 L0,120 Z" fill="%23ffffff" opacity="0.8"/></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--gold);
+            transform: scale(1.3);
+        }
+
+        /* Quick Links Section */
+        .quick-links {
+            background: var(--gray-light);
+            padding: 3rem 0;
+            margin-top: -1px;
+        }
+
+        .quick-links-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .quick-link-card {
+            background: var(--white);
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--gray-medium);
+            border-top: 4px solid var(--navy-blue);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .quick-link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 61, 130, 0.15);
+            border-top-color: var(--gold);
+        }
+
+        .quick-link-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .quick-link-card h3 {
+            color: var(--navy-dark);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .quick-link-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Content Section */
+        .content-section {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .section-title {
+            font-family: 'Merriweather', serif;
+            font-size: 2rem;
+            color: var(--navy-dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--gold);
+            font-weight: 700;
+        }
+
+        .news-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .news-item {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 1.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--gray-medium);
+        }
+
+        .news-image {
+            width: 200px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--navy-blue), var(--navy-light));
+            border: 3px solid var(--gray-medium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .news-content h3 {
+            color: var(--navy-dark);
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .news-content h3:hover {
+            color: var(--navy-blue);
+        }
+
+        .news-date {
+            color: var(--gray-dark);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .news-content p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sidebar-widget {
+            background: var(--gray-light);
+            border: 1px solid var(--gray-medium);
+            border-left: 5px solid var(--navy-blue);
+        }
+
+        .widget-header {
+            background: var(--navy-dark);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .widget-content {
+            padding: 1.5rem;
+        }
+
+        .event-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .event-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .event-date {
+            background: var(--navy-blue);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+
+        .event-day {
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .event-month {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .event-details h4 {
+            color: var(--navy-dark);
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+        }
+
+        .event-details p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .link-list {
+            list-style: none;
+        }
+
+        .link-list li {
+            border-bottom: 1px solid var(--gray-medium);
+        }
+
+        .link-list li:last-child {
+            border-bottom: none;
+        }
+
+        .link-list a {
+            display: block;
+            padding: 1rem;
+            color: var(--navy-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .link-list a::before {
+            content: '▶';
+            position: absolute;
+            left: 1rem;
+            color: var(--gold);
+            font-size: 0.7rem;
+            transition: transform 0.3s ease;
+        }
+
+        .link-list a:hover {
+            background: var(--white);
+            padding-left: 2.5rem;
+        }
+
+        .link-list a:hover::before {
+            transform: translateX(5px);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-blue) 100%);
+            color: var(--white);
+            padding: 4rem 0;
+            margin: 4rem 0;
+        }
+
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .stat-item::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 80%;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-item:last-child::after {
+            display: none;
+        }
+
+        .stat-number {
+            font-family: 'Merriweather', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy-dark);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+            border-top: 3px solid var(--gold);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold-light);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 2rem 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--gold);
+            color: var(--navy-dark);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            border: 2px solid var(--gold);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--navy-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-header-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .motto {
+                text-align: center;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+            }
+
+            .nav-links a {
+                padding: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .content-section {
+                grid-template-columns: 1fr;
+            }
+
+            .news-item {
+                grid-template-columns: 1fr;
+            }
+
+            .news-image {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide h2 {
+                font-size: 2rem;
+            }
+
+            .slide p {
+                font-size: 1rem;
+            }
+
+            .hero-slider {
+                height: 500px;
+            }
+
+            .emblem-circle {
+                width: 60px;
+                height: 60px;
+            }
+
+            .emblem-circle::before {
+                font-size: 1.8rem;
+            }
+
+            .site-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div></div>
+            <div class="header-links">
+                <a href="#screen-reader">Screen Reader Access</a>
+                <a href="#skip-content">Skip to Main Content</a>
+                <a href="#sitemap">Site Map</a>
+                <a href="#contact">Contact Us</a>
+                <a href="#text-size">Text Size: A A A</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Header -->
+    <div class="main-header">
+        <div class="main-header-content">
+            <div class="emblem">
+                <div class="emblem-circle"></div>
+                <div class="emblem-text">
+                    <div class="site-title">INDIAN NAVY</div>
+                    <div class="site-title-hindi">भारतीय नौसेना</div>
+                </div>
+            </div>
+            <div></div>
+            <div class="motto">
+                <div class="motto-sanskrit">शं नो वरुणः</div>
+                <div class="motto-english">May the Lord of the Oceans be Auspicious unto us</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#operations">Operations</a></li>
+                <li><a href="#ships">Fleet</a></li>
+                <li><a href="#careers">Join Navy</a></li>
+                <li><a href="#media">Media Centre</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Slider -->
+    <section class="hero-slider">
+        <div class="slide active">
+            <div class="slide-bg slide-bg-1"></div>
+            <div class="slide-overlay">
+                <div class="slide-content">
+                    <span class="slide-label">Mission Ready</span>
+                    <h2>Guardians of the Maritime Domain</h2>
+                    <p>The Indian Navy stands as a formidable force, safeguarding our nation's maritime interests and ensuring security across the Indian Ocean Region.</p>
+                    <a href="#careers" class="btn">Join the Indian Navy</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-bg slide-bg-2"></div>
+            <div class="slide-overlay">
+                <div class="slide-content">
+                    <span class="slide-label">Excellence in Service</span>
+                    <h2>Modernization & Expansion</h2>
+                    <p>Building a self-reliant, technologically advanced force with indigenous platforms, capabilities, and strategic partnerships for a secure future.</p>
+                    <a href="#fleet" class="btn">Explore Our Fleet</a>
+                </div>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-bg slide-bg-3"></div>
+            <div class="slide-overlay">
+                <div class="slide-content">
+                    <span class="slide-label">Humanitarian Assistance</span>
+                    <h2>Disaster Relief Operations</h2>
+                    <p>Committed to providing humanitarian assistance and disaster relief operations, extending support to nations in need across the region.</p>
+                    <a href="#operations" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="wave-decoration"></div>
+        <div class="slider-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <div class="quick-links-container">
+            <div class="quick-link-card">
+                <span class="quick-link-icon">👤</span>
+                <h3>Career Opportunities</h3>
+                <p>Join the Indian Navy and serve the nation with pride and honor</p>
+            </div>
+            <div class="quick-link-card">
+                <span class="quick-link-icon">🎖️</span>
+                <h3>Recruitment</h3>
+                <p>Current openings for officers, sailors, and civilian positions</p>
+            </div>
+            <div class="quick-link-card">
+                <span class="quick-link-icon">📋</span>
+                <h3>Tenders & Contracts</h3>
+                <p>Business opportunities and procurement information</p>
+            </div>
+            <div class="quick-link-card">
+                <span class="quick-link-icon">📰</span>
+                <h3>Press Releases</h3>
+                <p>Latest news and official statements from the Indian Navy</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div id="dynamic-content">
+        <div class="content-section">
+        <div class="main-content">
+            <div>
+                <h2 class="section-title">Latest News & Updates</h2>
+                <div class="news-grid">
+                    <div class="news-item">
+                        <div class="news-image">🚢</div>
+                        <div class="news-content">
+                            <div class="news-date">February 05, 2026</div>
+                            <h3>Indian Navy Conducts Multi-National Exercise</h3>
+                            <p>The Indian Navy successfully conducted Exercise Malabar 2026 with Quad nations, showcasing interoperability and maritime cooperation in the Indo-Pacific region. The exercise featured advanced naval operations, submarine warfare tactics, and air defense drills.</p>
+                        </div>
+                    </div>
+                    <div class="news-item">
+                        <div class="news-image">⚓</div>
+                        <div class="news-content">
+                            <div class="news-date">February 01, 2026</div>
+                            <h3>New Submarine INS Vagsheer Commissioned</h3>
+                            <p>The latest Scorpene-class submarine INS Vagsheer was commissioned into the Indian Navy, enhancing underwater combat capabilities and strengthening maritime defense infrastructure with state-of-the-art technology.</p>
+                        </div>
+                    </div>
+                    <div class="news-item">
+                        <div class="news-image">🎓</div>
+                        <div class="news-content">
+                            <div class="news-date">January 28, 2026</div>
+                            <h3>Naval Academy Welcomes New Batch of Cadets</h3>
+                            <p>The Indian Naval Academy welcomed 250 young cadets in the passing out parade ceremony. The ceremony marked the beginning of their journey to serve the nation with dedication and excellence in maritime operations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <div class="sidebar-widget">
+                <div class="widget-header">Upcoming Events</div>
+                <div class="widget-content">
+                    <div class="event-list">
+                        <div class="event-item">
+                            <div class="event-date">
+                                <div class="event-day">15</div>
+                                <div class="event-month">FEB</div>
+                            </div>
+                            <div class="event-details">
+                                <h4>Navy Day Celebrations</h4>
+                                <p>Annual commemoration of Operation Trident</p>
+                            </div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-date">
+                                <div class="event-day">22</div>
+                                <div class="event-month">FEB</div>
+                            </div>
+                            <div class="event-details">
+                                <h4>Fleet Review Exercise</h4>
+                                <p>Presidential Fleet Review at Visakhapatnam</p>
+                            </div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-date">
+                                <div class="event-day">10</div>
+                                <div class="event-month">MAR</div>
+                            </div>
+                            <div class="event-details">
+                                <h4>Recruitment Drive</h4>
+                                <p>Nationwide recruitment for Agniveer positions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-widget">
+                <div class="widget-header">Important Links</div>
+                <div class="widget-content">
+                    <ul class="link-list">
+                        <li><a href="#rti">RTI Information</a></li>
+                        <li><a href="#careers">Career Portal</a></li>
+                        <li><a href="#veterans">Veterans Corner</a></li>
+                        <li><a href="#gallantry">Gallantry Awards</a></li>
+                        <li><a href="#museum">Naval Museum</a></li>
+                        <li><a href="#heritage">Heritage & History</a></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+    </div>
+    </div>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-item">
+                <span class="stat-number">150+</span>
+                <span class="stat-label">Commissioned Ships</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">67,000+</span>
+                <span class="stat-label">Active Personnel</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">300+</span>
+                <span class="stat-label">Aircraft Fleet</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">2.4M</span>
+                <span class="stat-label">Square Km Coverage</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Indian Navy</h4>
+                <ul>
+                    <li><a href="#history">History & Heritage</a></li>
+                    <li><a href="#organization">Organization</a></li>
+                    <li><a href="#leadership">Leadership</a></li>
+                    <li><a href="#commands">Naval Commands</a></li>
+                    <li><a href="#bases">Naval Bases</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Join Indian Navy</h4>
+                <ul>
+                    <li><a href="#officers">Officer Entry Schemes</a></li>
+                    <li><a href="#sailors">Sailor Entry</a></li>
+                    <li><a href="#agniveer">Agniveer Scheme</a></li>
+                    <li><a href="#nda">NDA Entry</a></li>
+                    <li><a href="#eligibility">Eligibility Criteria</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#downloads">Downloads</a></li>
+                    <li><a href="#gallery">Photo Gallery</a></li>
+                    <li><a href="#videos">Video Gallery</a></li>
+                    <li><a href="#archives">Archives</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact & Support</h4>
+                <ul>
+                    <li><a href="#contact">Contact Directory</a></li>
+                    <li><a href="#helpdesk">Helpdesk</a></li>
+                    <li><a href="#feedback">Feedback</a></li>
+                    <li><a href="#rti">RTI Information</a></li>
+                    <li><a href="#grievance">Grievance Redressal</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Indian Navy. All Rights Reserved. | Website Maintained by: Directorate of Public Relations, Indian Navy</p>
+            <p>Last Updated: February 07, 2026 | Visitors: 15,234,567</p>
+        </div>
+    </footer>
+
+    <script>
+        // Slider functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        // Auto advance slides
+        let sliderInterval = setInterval(nextSlide, 5000);
+
+        // Dot click handlers
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showSlide(index));
+        });
+
+        // Page Navigation System
+        const pageContent = {
+            home: `
+                <div class="content-section">
+                    <div class="main-content">
+                        <div>
+                            <h2 class="section-title">Latest News & Updates</h2>
+                            <div class="news-grid">
+                                <div class="news-item">
+                                    <div class="news-image">🚢</div>
+                                    <div class="news-content">
+                                        <div class="news-date">February 05, 2026</div>
+                                        <h3>Indian Navy Conducts Multi-National Exercise</h3>
+                                        <p>The Indian Navy successfully conducted Exercise Malabar 2026 with Quad nations, showcasing interoperability and maritime cooperation in the Indo-Pacific region. The exercise featured advanced naval operations, submarine warfare tactics, and air defense drills.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image">⚓</div>
+                                    <div class="news-content">
+                                        <div class="news-date">February 01, 2026</div>
+                                        <h3>New Submarine INS Vagsheer Commissioned</h3>
+                                        <p>The latest Scorpene-class submarine INS Vagsheer was commissioned into the Indian Navy, enhancing underwater combat capabilities and strengthening maritime defense infrastructure with state-of-the-art technology.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image">🎓</div>
+                                    <div class="news-content">
+                                        <div class="news-date">January 28, 2026</div>
+                                        <h3>Naval Academy Welcomes New Batch of Cadets</h3>
+                                        <p>The Indian Naval Academy welcomed 250 young cadets in the passing out parade ceremony. The ceremony marked the beginning of their journey to serve the nation with dedication and excellence in maritime operations.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="sidebar">
+                        <div class="sidebar-widget">
+                            <div class="widget-header">Upcoming Events</div>
+                            <div class="widget-content">
+                                <div class="event-list">
+                                    <div class="event-item">
+                                        <div class="event-date">
+                                            <div class="event-day">15</div>
+                                            <div class="event-month">FEB</div>
+                                        </div>
+                                        <div class="event-details">
+                                            <h4>Navy Day Celebrations</h4>
+                                            <p>Annual commemoration of Operation Trident</p>
+                                        </div>
+                                    </div>
+                                    <div class="event-item">
+                                        <div class="event-date">
+                                            <div class="event-day">22</div>
+                                            <div class="event-month">FEB</div>
+                                        </div>
+                                        <div class="event-details">
+                                            <h4>Fleet Review Exercise</h4>
+                                            <p>Presidential Fleet Review at Visakhapatnam</p>
+                                        </div>
+                                    </div>
+                                    <div class="event-item">
+                                        <div class="event-date">
+                                            <div class="event-day">10</div>
+                                            <div class="event-month">MAR</div>
+                                        </div>
+                                        <div class="event-details">
+                                            <h4>Recruitment Drive</h4>
+                                            <p>Nationwide recruitment for Agniveer positions</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget">
+                            <div class="widget-header">Important Links</div>
+                            <div class="widget-content">
+                                <ul class="link-list">
+                                    <li><a href="#rti">RTI Information</a></li>
+                                    <li><a href="#careers">Career Portal</a></li>
+                                    <li><a href="#veterans">Veterans Corner</a></li>
+                                    <li><a href="#gallantry">Gallantry Awards</a></li>
+                                    <li><a href="#museum">Naval Museum</a></li>
+                                    <li><a href="#heritage">Heritage & History</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            `,
+            about: `
+                <div class="content-section">
+                    <div class="main-content">
+                        <div>
+                            <h2 class="section-title">About Indian Navy</h2>
+                            <div style="background: var(--gray-light); padding: 3rem; border-left: 5px solid var(--navy-blue); margin-bottom: 2rem;">
+                                <p style="font-size: 1.2rem; line-height: 1.9; color: var(--text-primary); margin-bottom: 1.5rem;">
+                                    The Indian Navy is the naval branch of the Indian Armed Forces. The President of India is the Supreme Commander of the Indian Navy. The Chief of Naval Staff, a four-star admiral, commands the navy.
+                                </p>
+                                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary);">
+                                    The Indian Navy traces its origins back to the East India Company's Marine which was founded in 1612 to protect British merchant shipping in the region. In 1793, the East India Company established its rule over eastern part of the Indian subcontinent.
+                                </p>
+                            </div>
+                            
+                            <h3 style="font-size: 1.8rem; color: var(--navy-dark); margin: 2rem 0 1rem; font-weight: 700;">Our Mission</h3>
+                            <div class="news-grid">
+                                <div class="news-item">
+                                    <div class="news-image">🎯</div>
+                                    <div class="news-content">
+                                        <h3>Primary Objective</h3>
+                                        <p>To safeguard the nation's maritime borders and protect national interests in the maritime domain. Ensuring security of India's maritime trade routes and exclusive economic zone.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image">🌊</div>
+                                    <div class="news-content">
+                                        <h3>Maritime Diplomacy</h3>
+                                        <p>Building partnerships with friendly nations through joint exercises, port visits, and capacity building initiatives to promote peace and stability in the Indian Ocean Region.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image">🛡️</div>
+                                    <div class="news-content">
+                                        <h3>Humanitarian Assistance</h3>
+                                        <p>Providing disaster relief and humanitarian assistance during natural calamities, evacuating Indian nationals from conflict zones, and supporting international relief efforts.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 1.8rem; color: var(--navy-dark); margin: 3rem 0 1rem; font-weight: 700;">Leadership</h3>
+                            <div style="background: var(--white); padding: 2rem; border: 1px solid var(--gray-medium); margin-bottom: 2rem;">
+                                <h4 style="color: var(--navy-blue); font-size: 1.4rem; margin-bottom: 1rem;">Chief of Naval Staff</h4>
+                                <p style="color: var(--text-secondary); line-height: 1.8;">Admiral R Hari Kumar, PVSM, AVSM, VSM, ADC is the current Chief of the Naval Staff. He assumed office on 30 November 2021. The Chief of Naval Staff is responsible for training, equipping, and leading the Indian Navy.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="sidebar">
+                        <div class="sidebar-widget">
+                            <div class="widget-header">Quick Facts</div>
+                            <div class="widget-content">
+                                <div style="padding: 1rem 0; border-bottom: 1px solid var(--gray-medium);">
+                                    <strong style="color: var(--navy-blue); display: block; margin-bottom: 0.5rem;">Founded</strong>
+                                    <span style="color: var(--text-secondary);">26 January 1950</span>
+                                </div>
+                                <div style="padding: 1rem 0; border-bottom: 1px solid var(--gray-medium);">
+                                    <strong style="color: var(--navy-blue); display: block; margin-bottom: 0.5rem;">Headquarters</strong>
+                                    <span style="color: var(--text-secondary);">New Delhi, India</span>
+                                </div>
+                                <div style="padding: 1rem 0; border-bottom: 1px solid var(--gray-medium);">
+                                    <strong style="color: var(--navy-blue); display: block; margin-bottom: 0.5rem;">Motto</strong>
+                                    <span style="color: var(--text-secondary);">शं नो वरुणः</span>
+                                </div>
+                                <div style="padding: 1rem 0;">
+                                    <strong style="color: var(--navy-blue); display: block; margin-bottom: 0.5rem;">Naval Ensign</strong>
+                                    <span style="color: var(--text-secondary);">St. George's Cross with National Emblem</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget">
+                            <div class="widget-header">Naval Commands</div>
+                            <div class="widget-content">
+                                <ul class="link-list">
+                                    <li><a href="#">Western Naval Command</a></li>
+                                    <li><a href="#">Eastern Naval Command</a></li>
+                                    <li><a href="#">Southern Naval Command</a></li>
+                                    <li><a href="#">Andaman & Nicobar Command</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            `,
+            operations: `
+                <div class="content-section">
+                    <div class="main-content">
+                        <div>
+                            <h2 class="section-title">Naval Operations</h2>
+                            
+                            <div style="background: linear-gradient(135deg, var(--navy-blue), var(--navy-dark)); color: var(--white); padding: 3rem; margin-bottom: 3rem; border-radius: 5px;">
+                                <h3 style="font-size: 2rem; margin-bottom: 1rem; color: var(--gold);">Operation Sankalp</h3>
+                                <p style="font-size: 1.1rem; line-height: 1.8;">Ongoing mission to ensure safe passage of Indian-flagged vessels through the Gulf region. The Indian Navy has been deployed to safeguard maritime trade and protect merchant vessels from piracy and other threats.</p>
+                            </div>
+
+                            <h3 style="font-size: 1.8rem; color: var(--navy-dark); margin: 2rem 0 1rem; font-weight: 700;">Recent Operations</h3>
+                            <div class="news-grid">
+                                <div class="news-item">
+                                    <div class="news-image">🌐</div>
+                                    <div class="news-content">
+                                        <div class="news-date">Ongoing</div>
+                                        <h3>Indo-Pacific Deployment</h3>
+                                        <p>Indian Naval Ships deployed across the Indo-Pacific region for maritime security operations, anti-piracy patrols, and fostering bilateral cooperation with partner nations. The deployment demonstrates India's commitment to a free and open Indo-Pacific.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image">🚁</div>
+                                    <div class="news-content">
+                                        <div class="news-date">January 2026</div>
+                                        <h3>Humanitarian Evacuation</h3>
+                                        <p>Successful evacuation of 1,200 Indian nationals from conflict zones using INS Vikrant and INS Delhi. Operation showcased the Navy's rapid deployment capabilities and commitment to protecting Indian citizens abroad.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image">⚡</div>
+                                    <div class="news-content">
+                                        <div class="news-date">December 2025</div>
+                                        <h3>Exercise Sea Vigil</h3>
+                                        <p>Coastal defense exercise involving all coastal states and maritime stakeholders to validate India's coastal security mechanism. The exercise tested response readiness against various maritime security threats.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image">🤝</div>
+                                    <div class="news-content">
+                                        <div class="news-date">November 2025</div>
+                                        <h3>Exercise Malabar</h3>
+                                        <p>Multilateral naval exercise with Quad partners (USA, Japan, Australia) focusing on high-end war-fighting capabilities, maritime security operations, and enhancing interoperability among participating navies.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 1.8rem; color: var(--navy-dark); margin: 3rem 0 1rem; font-weight: 700;">Mission Areas</h3>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                                <div style="background: var(--gray-light); padding: 2rem; border-left: 4px solid var(--gold);">
+                                    <h4 style="color: var(--navy-blue); font-size: 1.3rem; margin-bottom: 1rem;">🛡️ Maritime Security</h4>
+                                    <p style="color: var(--text-secondary);">Protecting India's vast coastline and Exclusive Economic Zone from traditional and non-traditional threats including piracy, terrorism, and smuggling.</p>
+                                </div>
+                                <div style="background: var(--gray-light); padding: 2rem; border-left: 4px solid var(--gold);">
+                                    <h4 style="color: var(--navy-blue); font-size: 1.3rem; margin-bottom: 1rem;">🌊 Power Projection</h4>
+                                    <p style="color: var(--text-secondary);">Maintaining credible presence in areas of maritime interest and demonstrating capability to protect national interests in the Indian Ocean Region.</p>
+                                </div>
+                                <div style="background: var(--gray-light); padding: 2rem; border-left: 4px solid var(--gold);">
+                                    <h4 style="color: var(--navy-blue); font-size: 1.3rem; margin-bottom: 1rem;">🤝 Maritime Cooperation</h4>
+                                    <p style="color: var(--text-secondary);">Building bridges of friendship through naval diplomacy, joint exercises, coordinated patrols, and capacity building of friendly foreign navies.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="sidebar">
+                        <div class="sidebar-widget">
+                            <div class="widget-header">Active Deployments</div>
+                            <div class="widget-content">
+                                <div class="event-list">
+                                    <div class="event-item">
+                                        <div class="event-date" style="background: var(--green);">
+                                            <div class="event-day" style="font-size: 1.2rem;">🟢</div>
+                                            <div class="event-month">ACTIVE</div>
+                                        </div>
+                                        <div class="event-details">
+                                            <h4>Gulf of Aden Patrol</h4>
+                                            <p>Anti-piracy operations</p>
+                                        </div>
+                                    </div>
+                                    <div class="event-item">
+                                        <div class="event-date" style="background: var(--green);">
+                                            <div class="event-day" style="font-size: 1.2rem;">🟢</div>
+                                            <div class="event-month">ACTIVE</div>
+                                        </div>
+                                        <div class="event-details">
+                                            <h4>IOR Surveillance</h4>
+                                            <p>Maritime domain awareness</p>
+                                        </div>
+                                    </div>
+                                    <div class="event-item">
+                                        <div class="event-date" style="background: var(--green);">
+                                            <div class="event-day" style="font-size: 1.2rem;">🟢</div>
+                                            <div class="event-month">ACTIVE</div>
+                                        </div>
+                                        <div class="event-details">
+                                            <h4>EEZ Patrol</h4>
+                                            <p>Coastal security operations</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget">
+                            <div class="widget-header">International Exercises</div>
+                            <div class="widget-content">
+                                <ul class="link-list">
+                                    <li><a href="#">Exercise Malabar (Quad)</a></li>
+                                    <li><a href="#">SIMBEX (Singapore)</a></li>
+                                    <li><a href="#">PASSEX (Various Nations)</a></li>
+                                    <li><a href="#">Milan (Multilateral)</a></li>
+                                    <li><a href="#">Varuna (France)</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            `,
+            ships: `
+                <div class="content-section">
+                    <div class="main-content">
+                        <div>
+                            <h2 class="section-title">Indian Naval Fleet</h2>
+                            
+                            <div style="background: var(--navy-dark); color: var(--white); padding: 3rem; margin-bottom: 3rem;">
+                                <h3 style="font-size: 2rem; margin-bottom: 1rem; color: var(--gold);">A Modern & Capable Force</h3>
+                                <p style="font-size: 1.1rem; line-height: 1.8;">The Indian Navy operates a diverse fleet of over 150 ships including aircraft carriers, destroyers, frigates, corvettes, submarines, and auxiliary vessels. Our fleet combines indigenous shipbuilding expertise with cutting-edge technology.</p>
+                            </div>
+
+                            <h3 style="font-size: 1.8rem; color: var(--navy-dark); margin: 2rem 0 1rem; font-weight: 700;">Capital Ships</h3>
+                            <div class="news-grid">
+                                <div class="news-item">
+                                    <div class="news-image" style="font-size: 4rem;">🛳️</div>
+                                    <div class="news-content">
+                                        <h3>INS Vikrant</h3>
+                                        <p><strong>Type:</strong> Aircraft Carrier<br>
+                                        <strong>Commissioned:</strong> 2022<br>
+                                        <strong>Displacement:</strong> 45,000 tonnes<br>
+                                        India's first indigenous aircraft carrier, capable of operating 30+ aircraft including MiG-29K fighters and various helicopters. Features state-of-the-art sensors and weapons systems.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image" style="font-size: 4rem;">⚓</div>
+                                    <div class="news-content">
+                                        <h3>INS Vikramaditya</h3>
+                                        <p><strong>Type:</strong> Aircraft Carrier<br>
+                                        <strong>Commissioned:</strong> 2013<br>
+                                        <strong>Displacement:</strong> 45,400 tonnes<br>
+                                        Modified Kiev-class carrier serving as the flagship of the Western Fleet. Operates MiG-29K naval fighters and Ka-31 airborne early warning helicopters.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 1.8rem; color: var(--navy-dark); margin: 3rem 0 1rem; font-weight: 700;">Destroyers & Frigates</h3>
+                            <div class="news-grid">
+                                <div class="news-item">
+                                    <div class="news-image">🚢</div>
+                                    <div class="news-content">
+                                        <h3>Kolkata-class Destroyers</h3>
+                                        <p>Three Project 15A destroyers equipped with BrahMos missiles, Barak-8 SAM systems, and advanced radar. Displacement: 7,500 tonnes. Ships: INS Kolkata, INS Kochi, INS Chennai.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image">🚢</div>
+                                    <div class="news-content">
+                                        <h3>Visakhapatnam-class Destroyers</h3>
+                                        <p>Four Project 15B advanced destroyers with enhanced stealth features and weapon systems. Latest additions to the fleet showcasing indigenous shipbuilding capabilities. Lead ship: INS Visakhapatnam.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image">⚓</div>
+                                    <div class="news-content">
+                                        <h3>Shivalik-class Frigates</h3>
+                                        <p>Multi-role frigates with stealth features, equipped for anti-submarine warfare, air defense, and surface combat. Three ships operational with advanced sensor suites and weapon systems.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 1.8rem; color: var(--navy-dark); margin: 3rem 0 1rem; font-weight: 700;">Submarine Force</h3>
+                            <div style="background: var(--gray-light); padding: 2rem; border-left: 5px solid var(--navy-blue); margin-bottom: 2rem;">
+                                <h4 style="color: var(--navy-dark); font-size: 1.4rem; margin-bottom: 1rem;">🔱 Strategic Deterrence</h4>
+                                <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">The submarine arm provides critical strategic depth and conventional deterrence capabilities.</p>
+                                <ul style="color: var(--text-secondary); line-height: 1.8; margin-left: 1.5rem;">
+                                    <li>Arihant-class: Nuclear-powered ballistic missile submarines (SSBN)</li>
+                                    <li>Scorpene-class: Six Kalvari-class diesel-electric submarines</li>
+                                    <li>Sindhughosh-class: Upgraded Kilo-class submarines</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="sidebar">
+                        <div class="sidebar-widget">
+                            <div class="widget-header">Fleet Statistics</div>
+                            <div class="widget-content">
+                                <div style="padding: 1rem 0; border-bottom: 1px solid var(--gray-medium);">
+                                    <strong style="color: var(--navy-blue); display: block; margin-bottom: 0.5rem;">Aircraft Carriers</strong>
+                                    <span style="color: var(--text-secondary); font-size: 1.5rem; font-weight: 700;">2</span>
+                                </div>
+                                <div style="padding: 1rem 0; border-bottom: 1px solid var(--gray-medium);">
+                                    <strong style="color: var(--navy-blue); display: block; margin-bottom: 0.5rem;">Destroyers</strong>
+                                    <span style="color: var(--text-secondary); font-size: 1.5rem; font-weight: 700;">11</span>
+                                </div>
+                                <div style="padding: 1rem 0; border-bottom: 1px solid var(--gray-medium);">
+                                    <strong style="color: var(--navy-blue); display: block; margin-bottom: 0.5rem;">Frigates</strong>
+                                    <span style="color: var(--text-secondary); font-size: 1.5rem; font-weight: 700;">14</span>
+                                </div>
+                                <div style="padding: 1rem 0; border-bottom: 1px solid var(--gray-medium);">
+                                    <strong style="color: var(--navy-blue); display: block; margin-bottom: 0.5rem;">Corvettes</strong>
+                                    <span style="color: var(--text-secondary); font-size: 1.5rem; font-weight: 700;">23</span>
+                                </div>
+                                <div style="padding: 1rem 0;">
+                                    <strong style="color: var(--navy-blue); display: block; margin-bottom: 0.5rem;">Submarines</strong>
+                                    <span style="color: var(--text-secondary); font-size: 1.5rem; font-weight: 700;">17</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget">
+                            <div class="widget-header">Indigenous Programs</div>
+                            <div class="widget-content">
+                                <ul class="link-list">
+                                    <li><a href="#">Project 75 (Submarines)</a></li>
+                                    <li><a href="#">Project 17A (Frigates)</a></li>
+                                    <li><a href="#">Project 15B (Destroyers)</a></li>
+                                    <li><a href="#">Project 71 (Aircraft Carrier)</a></li>
+                                    <li><a href="#">Indigenous Aircraft Carrier II</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            `,
+            careers: `
+                <div class="content-section">
+                    <div class="main-content">
+                        <div>
+                            <h2 class="section-title">Join the Indian Navy</h2>
+                            
+                            <div style="background: linear-gradient(135deg, var(--navy-dark), var(--navy-blue)); color: var(--white); padding: 3rem; margin-bottom: 3rem; border-radius: 5px;">
+                                <h3 style="font-size: 2.2rem; margin-bottom: 1rem; color: var(--gold);">Be Part of Something Greater</h3>
+                                <p style="font-size: 1.2rem; line-height: 1.8;">The Indian Navy offers challenging and rewarding careers for young men and women. Join us and serve the nation with pride, honor, and distinction while developing professionally and personally.</p>
+                                <a href="#apply" class="btn btn-outline" style="margin-top: 2rem; display: inline-block;">Apply Now</a>
+                            </div>
+
+                            <h3 style="font-size: 1.8rem; color: var(--navy-dark); margin: 2rem 0 1rem; font-weight: 700;">Officer Entry Schemes</h3>
+                            <div class="news-grid">
+                                <div class="news-item">
+                                    <div class="news-image">👨‍✈️</div>
+                                    <div class="news-content">
+                                        <h3>National Defence Academy (NDA)</h3>
+                                        <p><strong>Eligibility:</strong> 10+2 passed (Physics & Math)<br>
+                                        <strong>Age:</strong> 16.5 - 19.5 years<br>
+                                        Three-year training at NDA followed by one year at Naval Academy. Premier entry scheme for officers. Applications open twice a year through UPSC.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image">🎓</div>
+                                    <div class="news-content">
+                                        <h3>Indian Naval Academy (INA)</h3>
+                                        <p><strong>Eligibility:</strong> Engineering degree<br>
+                                        <strong>Age:</strong> 19 - 25 years<br>
+                                        Direct entry for engineering graduates into Executive and Technical branches. Four-year B.Tech course for 10+2 Science students also available.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image">⚓</div>
+                                    <div class="news-content">
+                                        <h3>Short Service Commission (SSC)</h3>
+                                        <p><strong>Eligibility:</strong> Graduate degree<br>
+                                        <strong>Age:</strong> 21 - 25 years<br>
+                                        Ten-year commission for graduates in various branches including Executive, Technical, Logistics, and Education. Option to extend service available.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 1.8rem; color: var(--navy-dark); margin: 3rem 0 1rem; font-weight: 700;">Sailor Entry</h3>
+                            <div class="news-grid">
+                                <div class="news-item">
+                                    <div class="news-image">⚡</div>
+                                    <div class="news-content">
+                                        <h3>Agniveer (SSR/MR/AA)</h3>
+                                        <p><strong>SSR:</strong> 10+2 (Physics, Chemistry, Maths)<br>
+                                        <strong>MR:</strong> 10th pass<br>
+                                        <strong>AA:</strong> 10+2 (Physics & Maths)<br>
+                                        Four-year service under the Agnipath scheme with opportunities for permanent enrollment based on performance.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image">🔧</div>
+                                    <div class="news-content">
+                                        <h3>Artificer Apprentice (AA)</h3>
+                                        <p>Technical entry for 10+2 passed candidates with Physics, Chemistry, and Mathematics. Highly skilled technical ratings for ship maintenance and repair operations.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 1.8rem; color: var(--navy-dark); margin: 3rem 0 1rem; font-weight: 700;">Benefits & Facilities</h3>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                                <div style="background: var(--gray-light); padding: 2rem; border-top: 4px solid var(--gold);">
+                                    <h4 style="color: var(--navy-blue); font-size: 1.3rem; margin-bottom: 1rem;">💰 Competitive Salary</h4>
+                                    <p style="color: var(--text-secondary);">Attractive pay packages with regular increments, allowances, and performance-based incentives.</p>
+                                </div>
+                                <div style="background: var(--gray-light); padding: 2rem; border-top: 4px solid var(--gold);">
+                                    <h4 style="color: var(--navy-blue); font-size: 1.3rem; margin-bottom: 1rem;">🏥 Medical Facilities</h4>
+                                    <p style="color: var(--text-secondary);">Comprehensive healthcare for self and family at top-tier naval hospitals and medical centers.</p>
+                                </div>
+                                <div style="background: var(--gray-light); padding: 2rem; border-top: 4px solid var(--gold);">
+                                    <h4 style="color: var(--navy-blue); font-size: 1.3rem; margin-bottom: 1rem;">🏠 Accommodation</h4>
+                                    <p style="color: var(--text-secondary);">Quality housing facilities, leave travel concessions, and subsidized canteen facilities.</p>
+                                </div>
+                                <div style="background: var(--gray-light); padding: 2rem; border-top: 4px solid var(--gold);">
+                                    <h4 style="color: var(--navy-blue); font-size: 1.3rem; margin-bottom: 1rem;">📚 Education</h4>
+                                    <p style="color: var(--text-secondary);">Children's education assistance, study leave provisions, and professional development opportunities.</p>
+                                </div>
+                                <div style="background: var(--gray-light); padding: 2rem; border-top: 4px solid var(--gold);">
+                                    <h4 style="color: var(--navy-blue); font-size: 1.3rem; margin-bottom: 1rem;">🏖️ Leave Benefits</h4>
+                                    <p style="color: var(--text-secondary);">60 days annual leave, casual leave, sick leave, and special leave provisions.</p>
+                                </div>
+                                <div style="background: var(--gray-light); padding: 2rem; border-top: 4px solid var(--gold);">
+                                    <h4 style="color: var(--navy-blue); font-size: 1.3rem; margin-bottom: 1rem;">🎖️ Pension Benefits</h4>
+                                    <p style="color: var(--text-secondary);">Generous pension schemes, gratuity, and post-retirement medical facilities.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="sidebar">
+                        <div class="sidebar-widget">
+                            <div class="widget-header">Current Openings</div>
+                            <div class="widget-content">
+                                <div class="event-list">
+                                    <div class="event-item">
+                                        <div class="event-date" style="background: var(--green);">
+                                            <div class="event-day">OPEN</div>
+                                            <div class="event-month">NOW</div>
+                                        </div>
+                                        <div class="event-details">
+                                            <h4>Agniveer SSR Batch 02/2026</h4>
+                                            <p>Apply by: 28 Feb 2026</p>
+                                        </div>
+                                    </div>
+                                    <div class="event-item">
+                                        <div class="event-date" style="background: var(--green);">
+                                            <div class="event-day">OPEN</div>
+                                            <div class="event-month">NOW</div>
+                                        </div>
+                                        <div class="event-details">
+                                            <h4>NDA Course 158</h4>
+                                            <p>Apply by: 15 Feb 2026</p>
+                                        </div>
+                                    </div>
+                                    <div class="event-item">
+                                        <div class="event-date" style="background: var(--orange);">
+                                            <div class="event-day">SOON</div>
+                                            <div class="event-month">MAR</div>
+                                        </div>
+                                        <div class="event-details">
+                                            <h4>SSC Executive June 2026</h4>
+                                            <p>Opening in March 2026</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget">
+                            <div class="widget-header">Recruitment Resources</div>
+                            <div class="widget-content">
+                                <ul class="link-list">
+                                    <li><a href="#">Eligibility Criteria</a></li>
+                                    <li><a href="#">Selection Process</a></li>
+                                    <li><a href="#">Physical Standards</a></li>
+                                    <li><a href="#">FAQs</a></li>
+                                    <li><a href="#">Previous Year Papers</a></li>
+                                    <li><a href="#">Contact Recruitment</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget">
+                            <div class="widget-header">Quick Contact</div>
+                            <div class="widget-content">
+                                <p style="color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.8;">For recruitment queries:</p>
+                                <p style="color: var(--navy-blue); font-weight: 700;">📞 1800-419-2929</p>
+                                <p style="color: var(--navy-blue); font-weight: 700;">✉️ recruitment@navy.gov.in</p>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            `,
+            media: `
+                <div class="content-section">
+                    <div class="main-content">
+                        <div>
+                            <h2 class="section-title">Media Centre</h2>
+                            
+                            <div style="background: var(--gray-light); padding: 2rem; border-left: 5px solid var(--navy-blue); margin-bottom: 3rem;">
+                                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-primary);">
+                                    Welcome to the Indian Navy Media Centre. This section provides access to the latest press releases, photo galleries, videos, and official publications from the Indian Navy.
+                                </p>
+                            </div>
+
+                            <h3 style="font-size: 1.8rem; color: var(--navy-dark); margin: 2rem 0 1rem; font-weight: 700;">Press Releases</h3>
+                            <div class="news-grid">
+                                <div class="news-item">
+                                    <div class="news-image">📰</div>
+                                    <div class="news-content">
+                                        <div class="news-date">February 06, 2026</div>
+                                        <h3>Indian Navy Rescues Merchant Vessel in Arabian Sea</h3>
+                                        <p>INS Chennai responded to distress call from MT Progress IX and successfully provided assistance to the vessel experiencing engine failure. All 22 crew members are safe. The operation showcased the Navy's swift response capabilities in the region.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image">🎖️</div>
+                                    <div class="news-content">
+                                        <div class="news-date">February 04, 2026</div>
+                                        <h3>Navy Chief Reviews Operational Preparedness</h3>
+                                        <p>Admiral R Hari Kumar, Chief of Naval Staff, conducted a comprehensive operational readiness review at Eastern Naval Command. The review assessed combat readiness, maintenance status, and training standards across all units.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image">🚢</div>
+                                    <div class="news-content">
+                                        <div class="news-date">February 02, 2026</div>
+                                        <h3>Bilateral Exercise with French Navy Concludes</h3>
+                                        <p>Exercise Varuna, the bilateral naval exercise between India and France, concluded successfully off the Goa coast. The exercise involved advanced surface and sub-surface operations, enhancing interoperability between both navies.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 1.8rem; color: var(--navy-dark); margin: 3rem 0 1rem; font-weight: 700;">Photo Gallery</h3>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+                                <div style="background: linear-gradient(135deg, var(--navy-blue), var(--navy-light)); height: 200px; display: flex; align-items: center; justify-content: center; font-size: 3rem; cursor: pointer; transition: transform 0.3s ease; border: 2px solid var(--gray-medium);">📸</div>
+                                <div style="background: linear-gradient(135deg, var(--navy-dark), var(--navy-blue)); height: 200px; display: flex; align-items: center; justify-content: center; font-size: 3rem; cursor: pointer; transition: transform 0.3s ease; border: 2px solid var(--gray-medium);">🚁</div>
+                                <div style="background: linear-gradient(135deg, var(--navy-blue), var(--navy-dark)); height: 200px; display: flex; align-items: center; justify-content: center; font-size: 3rem; cursor: pointer; transition: transform 0.3s ease; border: 2px solid var(--gray-medium);">⚓</div>
+                                <div style="background: linear-gradient(135deg, var(--navy-light), var(--navy-blue)); height: 200px; display: flex; align-items: center; justify-content: center; font-size: 3rem; cursor: pointer; transition: transform 0.3s ease; border: 2px solid var(--gray-medium);">🛳️</div>
+                            </div>
+
+                            <h3 style="font-size: 1.8rem; color: var(--navy-dark); margin: 3rem 0 1rem; font-weight: 700;">Video Library</h3>
+                            <div class="news-grid">
+                                <div class="news-item">
+                                    <div class="news-image" style="background: linear-gradient(135deg, #c31432, #240b36);">▶️</div>
+                                    <div class="news-content">
+                                        <h3>Exercise Malabar 2026 Highlights</h3>
+                                        <p>Watch the highlights from Exercise Malabar 2026 featuring Quad nations conducting complex naval maneuvers in the Indo-Pacific region. Duration: 8:45 minutes.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image" style="background: linear-gradient(135deg, #ee0979, #ff6a00);">▶️</div>
+                                    <div class="news-content">
+                                        <h3>Life Aboard INS Vikrant</h3>
+                                        <p>An exclusive look at daily operations aboard India's indigenous aircraft carrier. Meet the crew and witness carrier operations firsthand. Duration: 12:30 minutes.</p>
+                                    </div>
+                                </div>
+                                <div class="news-item">
+                                    <div class="news-image" style="background: linear-gradient(135deg, #11998e, #38ef7d);">▶️</div>
+                                    <div class="news-content">
+                                        <h3>Join Indian Navy - Career Guide</h3>
+                                        <p>Comprehensive guide to various entry schemes, training, and career opportunities in the Indian Navy. Learn about life in the Navy. Duration: 15:20 minutes.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 style="font-size: 1.8rem; color: var(--navy-dark); margin: 3rem 0 1rem; font-weight: 700;">Publications</h3>
+                            <div style="background: var(--white); border: 1px solid var(--gray-medium); padding: 2rem;">
+                                <ul style="list-style: none;">
+                                    <li style="padding: 1rem; border-bottom: 1px solid var(--gray-medium); display: flex; justify-content: space-between; align-items: center;">
+                                        <div>
+                                            <strong style="color: var(--navy-dark); font-size: 1.1rem;">Navy Day Special 2025</strong>
+                                            <p style="color: var(--text-secondary); margin-top: 0.3rem;">Commemorative publication - December 2025</p>
+                                        </div>
+                                        <a href="#" class="btn" style="padding: 0.6rem 1.5rem; font-size: 0.85rem;">Download PDF</a>
+                                    </li>
+                                    <li style="padding: 1rem; border-bottom: 1px solid var(--gray-medium); display: flex; justify-content: space-between; align-items: center;">
+                                        <div>
+                                            <strong style="color: var(--navy-dark); font-size: 1.1rem;">Maritime Doctrine of India</strong>
+                                            <p style="color: var(--text-secondary); margin-top: 0.3rem;">Official strategic document - 2024 Edition</p>
+                                        </div>
+                                        <a href="#" class="btn" style="padding: 0.6rem 1.5rem; font-size: 0.85rem;">Download PDF</a>
+                                    </li>
+                                    <li style="padding: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                                        <div>
+                                            <strong style="color: var(--navy-dark); font-size: 1.1rem;">Annual Report 2024-25</strong>
+                                            <p style="color: var(--text-secondary); margin-top: 0.3rem;">Comprehensive annual report</p>
+                                        </div>
+                                        <a href="#" class="btn" style="padding: 0.6rem 1.5rem; font-size: 0.85rem;">Download PDF</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="sidebar">
+                        <div class="sidebar-widget">
+                            <div class="widget-header">Social Media</div>
+                            <div class="widget-content">
+                                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Follow us on social media for the latest updates:</p>
+                                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                    <a href="#" style="background: #1DA1F2; color: white; padding: 1rem; text-decoration: none; font-weight: 600; text-align: center; transition: transform 0.3s ease;">🐦 Twitter @IndianNavy</a>
+                                    <a href="#" style="background: #4267B2; color: white; padding: 1rem; text-decoration: none; font-weight: 600; text-align: center; transition: transform 0.3s ease;">📘 Facebook</a>
+                                    <a href="#" style="background: #E4405F; color: white; padding: 1rem; text-decoration: none; font-weight: 600; text-align: center; transition: transform 0.3s ease;">📷 Instagram</a>
+                                    <a href="#" style="background: #FF0000; color: white; padding: 1rem; text-decoration: none; font-weight: 600; text-align: center; transition: transform 0.3s ease;">▶️ YouTube</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget">
+                            <div class="widget-header">Media Contacts</div>
+                            <div class="widget-content">
+                                <p style="color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.8;">For media queries and press accreditation:</p>
+                                <p style="color: var(--navy-blue); font-weight: 700; margin-bottom: 0.5rem;">Directorate of Public Relations</p>
+                                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">📞 011-23010097</p>
+                                <p style="color: var(--text-secondary);">✉️ navydpr@navy.gov.in</p>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget">
+                            <div class="widget-header">Newsletter</div>
+                            <div class="widget-content">
+                                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Subscribe to our monthly newsletter:</p>
+                                <input type="email" placeholder="Enter your email" style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; background: var(--white); border: 1px solid var(--gray-medium); color: var(--text-primary);">
+                                <a href="#" class="btn" style="width: 100%; text-align: center; display: block;">Subscribe</a>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            `
+        };
+
+        // Dynamic content container
+        const dynamicContent = document.getElementById('dynamic-content');
+
+        // Navigation click handlers
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all nav links
+                document.querySelectorAll('.nav-links a').forEach(l => {
+                    l.style.color = '';
+                    l.style.background = '';
+                });
+                
+                // Add active styling to clicked link
+                this.style.color = 'var(--gold)';
+                
+                // Get the section from href
+                const section = this.getAttribute('href').substring(1);
+                
+                // Scroll to top smoothly
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // Update content with fade effect
+                dynamicContent.style.opacity = '0';
+                
+                setTimeout(() => {
+                    if (pageContent[section]) {
+                        dynamicContent.innerHTML = pageContent[section];
+                    } else {
+                        dynamicContent.innerHTML = pageContent.home;
+                    }
+                    dynamicContent.style.opacity = '1';
+                }, 300);
+            });
+        });
+
+        // Quick link card handlers
+        document.querySelectorAll('.quick-link-card').forEach((card, index) => {
+            card.addEventListener('click', function() {
+                const sections = ['careers', 'careers', 'home', 'media'];
+                const section = sections[index];
+                
+                // Trigger navigation
+                document.querySelector(`a[href="#${section}"]`).click();
+            });
+        });
+
+        // Set initial content transition
+        dynamicContent.style.transition = 'opacity 0.3s ease';
+    </script>
+</body>
+</html>
