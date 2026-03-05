@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel Cinematic Universe | The Complete Saga</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --marvel-red: #EC1D24;
+            --marvel-dark: #0A0A0A;
+            --marvel-darker: #050505;
+            --marvel-gray: #1a1a1a;
+            --marvel-light-gray: #2a2a2a;
+            --marvel-gold: #FFD700;
+            --marvel-blue: #0066CC;
+            --marvel-text: #E8E8E8;
+            --marvel-text-dim: #999;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--marvel-dark);
+            color: var(--marvel-text);
+            font-family: 'Barlow Condensed', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(236, 29, 36, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(0, 102, 204, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            animation: bgPulse 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.6; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(236, 29, 36, 0.3);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--marvel-red) 0%, #FF4D4D 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(236, 29, 36, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--marvel-text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--marvel-red);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--marvel-red);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 0;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 7rem;
+            letter-spacing: 8px;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--marvel-red) 50%, var(--marvel-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 60px rgba(236, 29, 36, 0.3);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { filter: drop-shadow(0 0 20px rgba(236, 29, 36, 0.5)); }
+            100% { filter: drop-shadow(0 0 40px rgba(236, 29, 36, 0.8)); }
+        }
+
+        .hero p {
+            font-size: 1.6rem;
+            color: var(--marvel-text-dim);
+            letter-spacing: 3px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, var(--marvel-red) 0%, #CC0000 100%);
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(236, 29, 36, 0.4);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(236, 29, 36, 0.6);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: -80px auto 100px;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--marvel-gray) 0%, var(--marvel-light-gray) 100%);
+            padding: 2.5rem;
+            text-align: center;
+            border-radius: 15px;
+            border: 1px solid rgba(236, 29, 36, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--marvel-red);
+            box-shadow: 0 20px 50px rgba(236, 29, 36, 0.4);
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4rem;
+            color: var(--marvel-red);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--marvel-text-dim);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4rem;
+            letter-spacing: 5px;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--marvel-text) 0%, var(--marvel-red) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: var(--marvel-text-dim);
+            letter-spacing: 2px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 50px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, transparent, var(--marvel-red), transparent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 80px;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: var(--marvel-gray);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(236, 29, 36, 0.3);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            border-color: var(--marvel-red);
+            box-shadow: 0 20px 50px rgba(236, 29, 36, 0.3);
+        }
+
+        .timeline-year {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            color: var(--marvel-red);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-phase {
+            font-size: 1.2rem;
+            color: var(--marvel-gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-description {
+            color: var(--marvel-text-dim);
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: var(--marvel-red);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px var(--marvel-red);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.2); }
+        }
+
+        /* Movies Grid */
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 50px;
+        }
+
+        .movie-card {
+            background: var(--marvel-gray);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(236, 29, 36, 0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            border-color: var(--marvel-red);
+            box-shadow: 0 30px 60px rgba(236, 29, 36, 0.4);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 450px;
+            background: linear-gradient(135deg, var(--marvel-light-gray), var(--marvel-gray));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: var(--marvel-text-dim);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .movie-poster::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(236, 29, 36, 0.3), rgba(0, 102, 204, 0.3));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .movie-card:hover .movie-poster::before {
+            opacity: 1;
+        }
+
+        .movie-info {
+            padding: 1.5rem;
+        }
+
+        .movie-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+            color: var(--marvel-text);
+        }
+
+        .movie-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .movie-year {
+            color: var(--marvel-red);
+            font-weight: 600;
+        }
+
+        .movie-phase {
+            color: var(--marvel-gold);
+            font-weight: 600;
+        }
+
+        .movie-description {
+            color: var(--marvel-text-dim);
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        /* Phase Filter */
+        .phase-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .phase-btn {
+            padding: 0.8rem 2rem;
+            background: var(--marvel-gray);
+            color: var(--marvel-text);
+            border: 2px solid rgba(236, 29, 36, 0.3);
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .phase-btn:hover,
+        .phase-btn.active {
+            background: var(--marvel-red);
+            border-color: var(--marvel-red);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(236, 29, 36, 0.4);
+        }
+
+        /* Character Section */
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .character-card {
+            background: var(--marvel-gray);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(236, 29, 36, 0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .character-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--marvel-red);
+            box-shadow: 0 20px 50px rgba(236, 29, 36, 0.3);
+        }
+
+        .character-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--marvel-red), var(--marvel-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(236, 29, 36, 0.4);
+        }
+
+        .character-name {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .character-actor {
+            color: var(--marvel-text-dim);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .character-movies {
+            color: var(--marvel-red);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--marvel-darker);
+            padding: 50px 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(236, 29, 36, 0.3);
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--marvel-red) 0%, #FF4D4D 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: var(--marvel-text-dim);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: var(--marvel-text-dim);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--marvel-red);
+            transform: translateY(-5px);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--marvel-gray);
+            max-width: 1000px;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            border: 2px solid var(--marvel-red);
+            box-shadow: 0 30px 80px rgba(236, 29, 36, 0.5);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: var(--marvel-red);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: #FF4D4D;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .modal-header {
+            position: relative;
+            height: 500px;
+            background: var(--marvel-darker);
+            overflow: hidden;
+        }
+
+        .modal-poster {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, var(--marvel-gray) 0%, transparent 100%);
+        }
+
+        .modal-title-container {
+            position: absolute;
+            bottom: 30px;
+            left: 40px;
+            right: 40px;
+        }
+
+        .modal-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4rem;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .modal-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .meta-label {
+            color: var(--marvel-text-dim);
+        }
+
+        .meta-value {
+            color: var(--marvel-red);
+            font-weight: 700;
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        .modal-section {
+            margin-bottom: 30px;
+        }
+
+        .modal-section-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            color: var(--marvel-red);
+        }
+
+        .modal-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--marvel-text);
+            margin-bottom: 2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            background: var(--marvel-light-gray);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(236, 29, 36, 0.2);
+        }
+
+        .info-label {
+            font-size: 0.9rem;
+            color: var(--marvel-text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            font-size: 1.3rem;
+            color: var(--marvel-text);
+            font-weight: 600;
+        }
+
+        .cast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cast-item {
+            text-align: center;
+        }
+
+        .cast-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--marvel-red), var(--marvel-gold));
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .cast-character {
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .cast-actor {
+            color: var(--marvel-text-dim);
+            font-size: 0.9rem;
+        }
+
+        .trailer-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--marvel-red) 0%, #CC0000 100%);
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .trailer-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(236, 29, 36, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                flex-direction: row !important;
+                padding-left: 60px;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .modal-title {
+                font-size: 2.5rem;
+            }
+
+            .modal-body {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">MARVEL</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#movies">Movies</a></li>
+                <li><a href="#characters">Characters</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>THE MCU</h1>
+            <p>THE INFINITY SAGA AND BEYOND</p>
+            <a href="#movies" class="cta-button">Explore The Universe</a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats">
+        <div class="stat-card">
+            <span class="stat-number">34</span>
+            <span class="stat-label">Movies</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">6</span>
+            <span class="stat-label">Phases</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">$29B</span>
+            <span class="stat-label">Box Office</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">16+</span>
+            <span class="stat-label">Years</span>
+        </div>
+    </div>
+
+    <!-- Timeline Section -->
+    <section id="timeline">
+        <div class="section-header">
+            <h2 class="section-title">The MCU Timeline</h2>
+            <p class="section-subtitle">From Iron Man to the Multiverse</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-year">2008</div>
+                    <div class="timeline-phase">Phase One</div>
+                    <div class="timeline-description">
+                        The MCU begins with Iron Man, launching a cinematic universe that would change filmmaking forever. Tony Stark's "I am Iron Man" moment set the tone for authenticity and character-driven storytelling.
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-year">2012</div>
+                    <div class="timeline-phase">The Avengers</div>
+                    <div class="timeline-description">
+                        Earth's Mightiest Heroes unite for the first time. The Avengers became a cultural phenomenon and proved that a shared cinematic universe could work on an unprecedented scale.
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-year">2014</div>
+                    <div class="timeline-phase">Phase Two</div>
+                    <div class="timeline-description">
+                        Guardians of the Galaxy expands the MCU into space, introducing cosmic adventures and beloved characters. The phase explores the aftermath of the Battle of New York and deeper character development.
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-year">2016</div>
+                    <div class="timeline-phase">Phase Three</div>
+                    <div class="timeline-description">
+                        Civil War divides the Avengers, setting up the emotional stakes for the final confrontation with Thanos. New heroes emerge as the universe expands dramatically.
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-year">2019</div>
+                    <div class="timeline-phase">Endgame</div>
+                    <div class="timeline-description">
+                        The Infinity Saga concludes with Avengers: Endgame, becoming the highest-grossing film of all time. An emotional and epic finale to 11 years of storytelling.
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-year">2021</div>
+                    <div class="timeline-phase">Phase Four</div>
+                    <div class="timeline-description">
+                        The Multiverse Saga begins, introducing new heroes and exploring alternate realities. Disney+ series expand the universe with deeper character exploration and bold storytelling.
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-phase">Phase Five & Beyond</div>
+                    <div class="timeline-description">
+                        The MCU continues to evolve with Deadpool & Wolverine bringing the X-Men into the fold, setting the stage for Secret Wars and the future of Marvel storytelling.
+                    </div>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Movies Section -->
+    <section id="movies">
+        <div class="section-header">
+            <h2 class="section-title">The Complete Collection</h2>
+            <p class="section-subtitle">All MCU Films in Chronological Order</p>
+        </div>
+
+        <div class="phase-filter">
+            <button class="phase-btn active" onclick="filterPhase('all')">All Phases</button>
+            <button class="phase-btn" onclick="filterPhase('1')">Phase 1</button>
+            <button class="phase-btn" onclick="filterPhase('2')">Phase 2</button>
+            <button class="phase-btn" onclick="filterPhase('3')">Phase 3</button>
+            <button class="phase-btn" onclick="filterPhase('4')">Phase 4</button>
+            <button class="phase-btn" onclick="filterPhase('5')">Phase 5</button>
+        </div>
+
+        <div class="movies-grid" id="moviesGrid">
+            <!-- Movies will be dynamically generated -->
+        </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section id="characters">
+        <div class="section-header">
+            <h2 class="section-title">Iconic Heroes</h2>
+            <p class="section-subtitle">The Characters That Defined The Universe</p>
+        </div>
+
+        <div class="characters-grid" id="charactersGrid">
+            <!-- Characters will be dynamically generated -->
+        </div>
+    </section>
+
+    <!-- Movie Modal -->
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            
+            <div class="modal-header">
+                <img class="modal-poster" id="modalPoster" src="" alt="">
+                <div class="modal-overlay"></div>
+                <div class="modal-title-container">
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <div class="modal-meta">
+                        <div class="modal-meta-item">
+                            <span class="meta-label">Year:</span>
+                            <span class="meta-value" id="modalYear"></span>
+                        </div>
+                        <div class="modal-meta-item">
+                            <span class="meta-label">Phase:</span>
+                            <span class="meta-value" id="modalPhase"></span>
+                        </div>
+                        <div class="modal-meta-item">
+                            <span class="meta-label">Director:</span>
+                            <span class="meta-value" id="modalDirector"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Synopsis</h3>
+                    <p class="modal-description" id="modalDescription"></p>
+                </div>
+
+                <div class="modal-section">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Runtime</div>
+                            <div class="info-value" id="modalRuntime"></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Box Office</div>
+                            <div class="info-value" id="modalBoxOffice"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Cast</h3>
+                    <div class="cast-grid" id="modalCast"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">MARVEL STUDIOS</div>
+            <p class="footer-text">
+                The Marvel Cinematic Universe is a testament to the power of storytelling, bringing together heroes from across the galaxy to create something truly extraordinary. This is just the beginning.
+            </p>
+            <p class="footer-text">
+                © 2024 Marvel Studios. This is a fan-made tribute site.<br>
+                All characters and content are property of Marvel Entertainment.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Complete Movie Data with all details
+        const movies = [
+            { 
+                title: "Iron Man", year: 2008, phase: 1, 
+                description: "Billionaire Tony Stark builds a powered suit of armor to escape captivity and becomes the armored Avenger.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMTczNTI2ODUwOF5BMl5BanBnXkFtZTcwMTU0NTIzMw@@._V1_FMjpg_UX1000_.jpg",
+                director: "Jon Favreau", runtime: "126 min", boxOffice: "$585.8M",
+                cast: [
+                    { character: "Iron Man", actor: "Robert Downey Jr.", initial: "IM" },
+                    { character: "Pepper Potts", actor: "Gwyneth Paltrow", initial: "PP" },
+                    { character: "Obadiah Stane", actor: "Jeff Bridges", initial: "OS" }
+                ],
+                fullDescription: "After being held captive in an Afghan cave, billionaire engineer Tony Stark creates a unique weaponized suit of armor to fight evil. When Stark finds his personal world destroyed at his enemy's hands, he embarks on a harrowing quest to find those responsible."
+            },
+            { 
+                title: "The Incredible Hulk", year: 2008, phase: 1, 
+                description: "Bruce Banner seeks a cure for his gamma radiation poisoning while being hunted by the military.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMTUyNzk3MjA1OF5BMl5BanBnXkFtZTcwMTE1Njg2MQ@@._V1_FMjpg_UX1000_.jpg",
+                director: "Louis Leterrier", runtime: "112 min", boxOffice: "$264.8M",
+                cast: [
+                    { character: "Hulk", actor: "Edward Norton", initial: "H" },
+                    { character: "Betty Ross", actor: "Liv Tyler", initial: "BR" },
+                    { character: "Abomination", actor: "Tim Roth", initial: "A" }
+                ],
+                fullDescription: "Scientist Bruce Banner desperately hunts for a cure to the gamma radiation that poisoned his cells and unleashes the unbridled force of rage within him: The Hulk."
+            },
+            { 
+                title: "Iron Man 2", year: 2010, phase: 1, 
+                description: "Tony Stark faces new threats as his secret identity becomes public knowledge.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMTM0MDgwNjMyMl5BMl5BanBnXkFtZTcwNTg3NzAzMw@@._V1_FMjpg_UX1000_.jpg",
+                director: "Jon Favreau", runtime: "124 min", boxOffice: "$623.9M",
+                cast: [
+                    { character: "Iron Man", actor: "Robert Downey Jr.", initial: "IM" },
+                    { character: "Black Widow", actor: "Scarlett Johansson", initial: "BW" },
+                    { character: "War Machine", actor: "Don Cheadle", initial: "WM" }
+                ],
+                fullDescription: "With the world now aware of his identity as Iron Man, Tony Stark must contend with both his declining health and a vengeful mad man with ties to his father's legacy."
+            },
+            { 
+                title: "Thor", year: 2011, phase: 1, 
+                description: "The powerful but arrogant god Thor is cast out of Asgard to live amongst humans on Earth.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BOGE4NzU1YTAtNzA3Mi00ZTA2LTg2YmYtMDJmMThiMjlkYjg2XkEyXkFqcGdeQXVyNTgzMDMzMTg@._V1_FMjpg_UX1000_.jpg",
+                director: "Kenneth Branagh", runtime: "115 min", boxOffice: "$449.3M",
+                cast: [
+                    { character: "Thor", actor: "Chris Hemsworth", initial: "T" },
+                    { character: "Loki", actor: "Tom Hiddleston", initial: "L" },
+                    { character: "Jane Foster", actor: "Natalie Portman", initial: "JF" }
+                ],
+                fullDescription: "The warrior Thor is cast out of the fantastic realm of Asgard by his father Odin for his arrogance and sent to Earth to live among humans."
+            },
+            { 
+                title: "Captain America: The First Avenger", year: 2011, phase: 1, 
+                description: "Steve Rogers transforms into Captain America to stop the Red Skull during World War II.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMTYzOTc2NzU3N15BMl5BanBnXkFtZTcwNjY3MDE3NQ@@._V1_FMjpg_UX1000_.jpg",
+                director: "Joe Johnston", runtime: "124 min", boxOffice: "$370.6M",
+                cast: [
+                    { character: "Captain America", actor: "Chris Evans", initial: "CA" },
+                    { character: "Peggy Carter", actor: "Hayley Atwell", initial: "PC" },
+                    { character: "Red Skull", actor: "Hugo Weaving", initial: "RS" }
+                ],
+                fullDescription: "After being deemed unfit for military service, Steve Rogers volunteers for a top secret research project that turns him into Captain America."
+            },
+            { 
+                title: "The Avengers", year: 2012, phase: 1, 
+                description: "Earth's mightiest heroes must come together and learn to fight as a team to stop Loki.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BNDYxNjQyMjAtNTdiOS00NGYwLWFmNTAtNThmYjU5ZGI2YTI1XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_FMjpg_UX1000_.jpg",
+                director: "Joss Whedon", runtime: "143 min", boxOffice: "$1.519B",
+                cast: [
+                    { character: "Iron Man", actor: "Robert Downey Jr.", initial: "IM" },
+                    { character: "Captain America", actor: "Chris Evans", initial: "CA" },
+                    { character: "Thor", actor: "Chris Hemsworth", initial: "T" },
+                    { character: "Hulk", actor: "Mark Ruffalo", initial: "H" }
+                ],
+                fullDescription: "When an unexpected enemy threatens global safety and security, Nick Fury assembles Iron Man, Captain America, Thor, Hulk, Black Widow, and Hawkeye."
+            },
+            { 
+                title: "Iron Man 3", year: 2013, phase: 2, 
+                description: "Tony Stark deals with PTSD and faces off against the mysterious terrorist known as the Mandarin.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMjE5MzcyNjk1M15BMl5BanBnXkFtZTcwMjQ4MjcxOQ@@._V1_FMjpg_UX1000_.jpg",
+                director: "Shane Black", runtime: "130 min", boxOffice: "$1.215B",
+                cast: [
+                    { character: "Iron Man", actor: "Robert Downey Jr.", initial: "IM" },
+                    { character: "Pepper Potts", actor: "Gwyneth Paltrow", initial: "PP" },
+                    { character: "Mandarin", actor: "Ben Kingsley", initial: "M" }
+                ],
+                fullDescription: "When Tony Stark's world is torn apart by a formidable terrorist called the Mandarin, he starts an odyssey of rebuilding and retribution."
+            },
+            { 
+                title: "Thor: The Dark World", year: 2013, phase: 2, 
+                description: "Thor must save the Nine Realms from the Dark Elves and their dangerous weapon, the Aether.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMTQyNzAwOTUxOF5BMl5BanBnXkFtZTcwMTE0OTc5OQ@@._V1_FMjpg_UX1000_.jpg",
+                director: "Alan Taylor", runtime: "112 min", boxOffice: "$644.8M",
+                cast: [
+                    { character: "Thor", actor: "Chris Hemsworth", initial: "T" },
+                    { character: "Loki", actor: "Tom Hiddleston", initial: "L" },
+                    { character: "Jane Foster", actor: "Natalie Portman", initial: "JF" }
+                ],
+                fullDescription: "Thor fights to restore order across the cosmos, but an ancient race led by the vengeful Malekith returns to plunge the universe back into darkness."
+            },
+            { 
+                title: "Captain America: The Winter Soldier", year: 2014, phase: 2, 
+                description: "Steve Rogers uncovers a conspiracy within S.H.I.E.L.D. and faces a deadly assassin from his past.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMzA2NDkwODAwM15BMl5BanBnXkFtZTgwODk5MTgzMTE@._V1_FMjpg_UX1000_.jpg",
+                director: "Russo Brothers", runtime: "136 min", boxOffice: "$714.4M",
+                cast: [
+                    { character: "Captain America", actor: "Chris Evans", initial: "CA" },
+                    { character: "Black Widow", actor: "Scarlett Johansson", initial: "BW" },
+                    { character: "Winter Soldier", actor: "Sebastian Stan", initial: "WS" }
+                ],
+                fullDescription: "Steve Rogers becomes embroiled in a web of intrigue that threatens to put the world at risk after a S.H.I.E.L.D. colleague comes under attack."
+            },
+            { 
+                title: "Guardians of the Galaxy", year: 2014, phase: 2, 
+                description: "A group of intergalactic criminals must work together to stop a fanatical warrior from destroying the galaxy.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BNDIzMTk4NDYtMjg5OS00ZGI0LWJhZDYtMzdmZGY1YWU5ZGNkXkEyXkFqcGdeQXVyMTI5NzUyMTIz._V1_FMjpg_UX1000_.jpg",
+                director: "James Gunn", runtime: "121 min", boxOffice: "$773.3M",
+                cast: [
+                    { character: "Star-Lord", actor: "Chris Pratt", initial: "SL" },
+                    { character: "Gamora", actor: "Zoe Saldana", initial: "G" },
+                    { character: "Drax", actor: "Dave Bautista", initial: "D" }
+                ],
+                fullDescription: "Peter Quill is forced into an uneasy truce with four disparate misfits to save the universe from a powerful villain seeking an orb."
+            },
+            { 
+                title: "Avengers: Age of Ultron", year: 2015, phase: 2, 
+                description: "The Avengers must stop the sentient AI Ultron from enacting his terrible plan for human extinction.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMTM4OGJmNWMtOTM4Ni00NTE3LTg3MDItZmQxYjc4N2JhNmUxXkEyXkFqcGdeQXVyNTgzMDMzMTg@._V1_FMjpg_UX1000_.jpg",
+                director: "Joss Whedon", runtime: "141 min", boxOffice: "$1.403B",
+                cast: [
+                    { character: "Iron Man", actor: "Robert Downey Jr.", initial: "IM" },
+                    { character: "Captain America", actor: "Chris Evans", initial: "CA" },
+                    { character: "Scarlet Witch", actor: "Elizabeth Olsen", initial: "SW" }
+                ],
+                fullDescription: "When Tony Stark tries to jumpstart a dormant peacekeeping program, things go awry and Earth's Mightiest Heroes are put to the ultimate test."
+            },
+            { 
+                title: "Ant-Man", year: 2015, phase: 2, 
+                description: "Armed with a super-suit, Scott Lang must help defend the technology and pull off a heist.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMjM2NTQ5Mzc2M15BMl5BanBnXkFtZTgwNTcxMDI2NTE@._V1_FMjpg_UX1000_.jpg",
+                director: "Peyton Reed", runtime: "117 min", boxOffice: "$519.3M",
+                cast: [
+                    { character: "Ant-Man", actor: "Paul Rudd", initial: "AM" },
+                    { character: "Wasp", actor: "Evangeline Lilly", initial: "W" },
+                    { character: "Hank Pym", actor: "Michael Douglas", initial: "HP" }
+                ],
+                fullDescription: "Master thief Scott Lang must embrace his inner-hero and help Dr. Hank Pym protect the secret behind his spectacular Ant-Man suit."
+            },
+            { 
+                title: "Captain America: Civil War", year: 2016, phase: 3, 
+                description: "Political pressure mounts to install a system of accountability over the Avengers, dividing the team.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMjQ0MTgyNjAxMV5BMl5BanBnXkFtZTgwNjUzMDkyODE@._V1_FMjpg_UX1000_.jpg",
+                director: "Russo Brothers", runtime: "147 min", boxOffice: "$1.155B",
+                cast: [
+                    { character: "Captain America", actor: "Chris Evans", initial: "CA" },
+                    { character: "Iron Man", actor: "Robert Downey Jr.", initial: "IM" },
+                    { character: "Spider-Man", actor: "Tom Holland", initial: "SM" }
+                ],
+                fullDescription: "Political involvement in the Avengers' activities causes a rift between Captain America and Iron Man when collateral damage occurs."
+            },
+            { 
+                title: "Doctor Strange", year: 2016, phase: 3, 
+                description: "A brilliant surgeon learns the mystic arts after a career-ending accident.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BNjgwNzAzNjk1Nl5BMl5BanBnXkFtZTgwMzQ2NjI1OTE@._V1_FMjpg_UX1000_.jpg",
+                director: "Scott Derrickson", runtime: "115 min", boxOffice: "$677.7M",
+                cast: [
+                    { character: "Doctor Strange", actor: "Benedict Cumberbatch", initial: "DS" },
+                    { character: "Ancient One", actor: "Tilda Swinton", initial: "AO" },
+                    { character: "Wong", actor: "Benedict Wong", initial: "W" }
+                ],
+                fullDescription: "After a car accident robs him of his hands, renowned surgeon Stephen Strange is forced to abandon his scalpel for the secrets of sorcery."
+            },
+            { 
+                title: "Guardians of the Galaxy Vol. 2", year: 2017, phase: 3, 
+                description: "The Guardians struggle to keep their newfound family together as they unravel the mystery of Peter Quill's parentage.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BNjM0NTc0NzItM2FlYS00YzEwLWE3MzktMzY3ZTU4YmY2NTkzXkEyXkFqcGdeQXVyNTgwNzIyNzg@._V1_FMjpg_UX1000_.jpg",
+                director: "James Gunn", runtime: "136 min", boxOffice: "$863.8M",
+                cast: [
+                    { character: "Star-Lord", actor: "Chris Pratt", initial: "SL" },
+                    { character: "Gamora", actor: "Zoe Saldana", initial: "G" },
+                    { character: "Ego", actor: "Kurt Russell", initial: "E" }
+                ],
+                fullDescription: "The Guardians must fight to keep their newfound family together as they unravel the mystery of Peter Quill's true parentage."
+            },
+            { 
+                title: "Spider-Man: Homecoming", year: 2017, phase: 3, 
+                description: "Peter Parker balances high school life with being Spider-Man while facing the Vulture.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BNTk4ODQ1MzgzNl5BMl5BanBnXkFtZTgwMTMyMzM4MTI@._V1_FMjpg_UX1000_.jpg",
+                director: "Jon Watts", runtime: "133 min", boxOffice: "$880.2M",
+                cast: [
+                    { character: "Spider-Man", actor: "Tom Holland", initial: "SM" },
+                    { character: "Tony Stark", actor: "Robert Downey Jr.", initial: "TS" },
+                    { character: "Vulture", actor: "Michael Keaton", initial: "V" }
+                ],
+                fullDescription: "Thrilled by his experience with the Avengers, Peter returns home and tries to fall back into his normal routine under Tony Stark's watchful eye."
+            },
+            { 
+                title: "Thor: Ragnarok", year: 2017, phase: 3, 
+                description: "Thor must race against time to stop Ragnarok and save Asgard from destruction.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMjMyNDkzMzI1OF5BMl5BanBnXkFtZTgwODcxODg5MjI@._V1_FMjpg_UX1000_.jpg",
+                director: "Taika Waititi", runtime: "130 min", boxOffice: "$854.0M",
+                cast: [
+                    { character: "Thor", actor: "Chris Hemsworth", initial: "T" },
+                    { character: "Hulk", actor: "Mark Ruffalo", initial: "H" },
+                    { character: "Hela", actor: "Cate Blanchett", initial: "HE" }
+                ],
+                fullDescription: "Thor is imprisoned on the planet Sakaar and must race against time to return to Asgard and stop Ragnarök at the hands of the villain Hela."
+            },
+            { 
+                title: "Black Panther", year: 2018, phase: 3, 
+                description: "T'Challa returns home to Wakanda to take his place as king, but faces challenges to his throne.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMTg1MTY2MjYzNV5BMl5BanBnXkFtZTgwMTc4NTMwNDI@._V1_FMjpg_UX1000_.jpg",
+                director: "Ryan Coogler", runtime: "134 min", boxOffice: "$1.347B",
+                cast: [
+                    { character: "Black Panther", actor: "Chadwick Boseman", initial: "BP" },
+                    { character: "Killmonger", actor: "Michael B. Jordan", initial: "K" },
+                    { character: "Shuri", actor: "Letitia Wright", initial: "S" }
+                ],
+                fullDescription: "After the death of his father, T'Challa returns home to Wakanda to take his rightful place as king and Black Panther."
+            },
+            { 
+                title: "Avengers: Infinity War", year: 2018, phase: 3, 
+                description: "The Avengers and their allies must be willing to sacrifice all to defeat Thanos.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMjMxNjY2MDU1OV5BMl5BanBnXkFtZTgwNzY1MTUwNTM@._V1_FMjpg_UX1000_.jpg",
+                director: "Russo Brothers", runtime: "149 min", boxOffice: "$2.052B",
+                cast: [
+                    { character: "Iron Man", actor: "Robert Downey Jr.", initial: "IM" },
+                    { character: "Captain America", actor: "Chris Evans", initial: "CA" },
+                    { character: "Thanos", actor: "Josh Brolin", initial: "TH" }
+                ],
+                fullDescription: "The Avengers must stop Thanos from collecting all six Infinity Stones and using them to inflict his twisted will on all of reality."
+            },
+            { 
+                title: "Ant-Man and The Wasp", year: 2018, phase: 3, 
+                description: "Scott Lang grapples with his choices as both a superhero and a father in the Quantum Realm.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BYjcyYTk0N2YtMzc4ZC00Y2E0LWFkNDgtNjE1MzZmMGE1YjY1XkEyXkFqcGdeQXVyMTMxODk2OTU@._V1_FMjpg_UX1000_.jpg",
+                director: "Peyton Reed", runtime: "118 min", boxOffice: "$622.7M",
+                cast: [
+                    { character: "Ant-Man", actor: "Paul Rudd", initial: "AM" },
+                    { character: "Wasp", actor: "Evangeline Lilly", initial: "W" },
+                    { character: "Ghost", actor: "Hannah John-Kamen", initial: "G" }
+                ],
+                fullDescription: "Scott Lang grapples with the consequences of his choices as both a superhero and a father while confronting an urgent new mission."
+            },
+            { 
+                title: "Captain Marvel", year: 2019, phase: 3, 
+                description: "Carol Danvers becomes one of the universe's most powerful heroes in the 1990s.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMTE0YWFmOTMtYTU2ZS00ZTIxLWE3OTEtYTNiYzBkZjViZThiXkEyXkFqcGdeQXVyODMzMzQ4OTI@._V1_FMjpg_UX1000_.jpg",
+                director: "Anna Boden, Ryan Fleck", runtime: "123 min", boxOffice: "$1.131B",
+                cast: [
+                    { character: "Captain Marvel", actor: "Brie Larson", initial: "CM" },
+                    { character: "Nick Fury", actor: "Samuel L. Jackson", initial: "NF" },
+                    { character: "Talos", actor: "Ben Mendelsohn", initial: "T" }
+                ],
+                fullDescription: "Set in the 1990s, Carol Danvers becomes one of the universe's most powerful heroes when Earth is caught in a galactic war."
+            },
+            { 
+                title: "Avengers: Endgame", year: 2019, phase: 3, 
+                description: "The Avengers assemble once more to undo Thanos's actions and restore order to the universe.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMTc5MDE2ODcwNV5BMl5BanBnXkFtZTgwMzI2NzQ2NzM@._V1_FMjpg_UX1000_.jpg",
+                director: "Russo Brothers", runtime: "181 min", boxOffice: "$2.799B",
+                cast: [
+                    { character: "Iron Man", actor: "Robert Downey Jr.", initial: "IM" },
+                    { character: "Captain America", actor: "Chris Evans", initial: "CA" },
+                    { character: "Thor", actor: "Chris Hemsworth", initial: "T" }
+                ],
+                fullDescription: "After Thanos' devastating actions, the Avengers assemble once more to reverse his actions and restore balance to the universe."
+            },
+            { 
+                title: "Spider-Man: Far From Home", year: 2019, phase: 3, 
+                description: "Peter Parker faces new threats in Europe while dealing with the loss of Tony Stark.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMGZlNTY1ZWUtYTMzNC00ZjUyLWE0MjQtMTMxN2E3ODYxMWVmXkEyXkFqcGdeQXVyMDM2NDM2MQ@@._V1_FMjpg_UX1000_.jpg",
+                director: "Jon Watts", runtime: "129 min", boxOffice: "$1.132B",
+                cast: [
+                    { character: "Spider-Man", actor: "Tom Holland", initial: "SM" },
+                    { character: "Mysterio", actor: "Jake Gyllenhaal", initial: "M" },
+                    { character: "MJ", actor: "Zendaya", initial: "MJ" }
+                ],
+                fullDescription: "Peter Parker's European vacation takes an unexpected turn when Nick Fury recruits him for a mission against elemental creatures."
+            },
+            { 
+                title: "Black Widow", year: 2021, phase: 4, 
+                description: "Natasha Romanoff confronts her past as a Russian spy and the broken relationships left in her wake.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BNjRmNDI5MjMtMmFhZi00YzcwLWI4ZGItMGFhMjdjZTMxM2FlXkEyXkFqcGdeQXVyNjY1MTg4MzE@._V1_FMjpg_UX1000_.jpg",
+                director: "Cate Shortland", runtime: "133 min", boxOffice: "$379.8M",
+                cast: [
+                    { character: "Black Widow", actor: "Scarlett Johansson", initial: "BW" },
+                    { character: "Yelena", actor: "Florence Pugh", initial: "Y" },
+                    { character: "Red Guardian", actor: "David Harbour", initial: "RG" }
+                ],
+                fullDescription: "Natasha Romanoff confronts the darker parts of her ledger when a dangerous conspiracy with ties to her past arises."
+            },
+            { 
+                title: "Shang-Chi and the Legend of the Ten Rings", year: 2021, phase: 4, 
+                description: "Shang-Chi must confront his past and the mysterious Ten Rings organization.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BNTliYjlkNDQtMjFlNS00NjgzLWFmMWEtYmM2Mzc2Zjg3ZjEyXkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_FMjpg_UX1000_.jpg",
+                director: "Destin Daniel Cretton", runtime: "132 min", boxOffice: "$432.2M",
+                cast: [
+                    { character: "Shang-Chi", actor: "Simu Liu", initial: "SC" },
+                    { character: "Katy", actor: "Awkwafina", initial: "K" },
+                    { character: "Wenwu", actor: "Tony Leung", initial: "W" }
+                ],
+                fullDescription: "Shang-Chi must confront the past he thought he left behind when he is drawn into the web of the mysterious Ten Rings organization."
+            },
+            { 
+                title: "Eternals", year: 2021, phase: 4, 
+                description: "Ancient aliens have lived on Earth secretly for thousands of years to protect humanity from the Deviants.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMTExZmVjY2ItYTAzYi00MDdlLWFlOWItNTJhMDRjMzQ5ZGY0XkEyXkFqcGdeQXVyODIyOTEyMzY@._V1_FMjpg_UX1000_.jpg",
+                director: "Chloé Zhao", runtime: "156 min", boxOffice: "$402.1M",
+                cast: [
+                    { character: "Sersi", actor: "Gemma Chan", initial: "S" },
+                    { character: "Ikaris", actor: "Richard Madden", initial: "I" },
+                    { character: "Thena", actor: "Angelina Jolie", initial: "T" }
+                ],
+                fullDescription: "The Eternals are an immortal alien race who emerge from hiding after thousands of years to protect Earth from the Deviants."
+            },
+            { 
+                title: "Spider-Man: No Way Home", year: 2021, phase: 4, 
+                description: "Peter Parker seeks Doctor Strange's help when his identity is revealed, breaking open the multiverse.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BZWMyYzFjYTYtNTRjYi00OGExLWE2YzgtOGRmYjAxZTU3NzBiXkEyXkFqcGdeQXVyMzQ0MzA0NTM@._V1_FMjpg_UX1000_.jpg",
+                director: "Jon Watts", runtime: "148 min", boxOffice: "$1.922B",
+                cast: [
+                    { character: "Spider-Man", actor: "Tom Holland", initial: "SM" },
+                    { character: "Doctor Strange", actor: "Benedict Cumberbatch", initial: "DS" },
+                    { character: "MJ", actor: "Zendaya", initial: "MJ" }
+                ],
+                fullDescription: "Spider-Man is unmasked and no longer able to separate his normal life from being a Super Hero, forcing him to discover what it truly means to be Spider-Man."
+            },
+            { 
+                title: "Doctor Strange in the Multiverse of Madness", year: 2022, phase: 4, 
+                description: "Doctor Strange teams up with a mysterious teenager who can travel across multiverses.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BNWM0ZGJlMzMtZmYwMi00NzI3LTgzMzMtNjMzNjliNDRmZmFlXkEyXkFqcGdeQXVyMTM1MTE1NDMx._V1_FMjpg_UX1000_.jpg",
+                director: "Sam Raimi", runtime: "126 min", boxOffice: "$955.8M",
+                cast: [
+                    { character: "Doctor Strange", actor: "Benedict Cumberbatch", initial: "DS" },
+                    { character: "Scarlet Witch", actor: "Elizabeth Olsen", initial: "SW" },
+                    { character: "America Chavez", actor: "Xochitl Gomez", initial: "AC" }
+                ],
+                fullDescription: "Doctor Strange traverses the mind-bending alternate realities of the Multiverse to confront a mysterious new adversary."
+            },
+            { 
+                title: "Thor: Love and Thunder", year: 2022, phase: 4, 
+                description: "Thor enlists the help of Valkyrie and Jane Foster to stop Gorr the God Butcher.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BYmMxZWRiMTgtZjM0Ny00NDQxLWIxYWQtZDdlNDNkOTEzYTdlXkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_FMjpg_UX1000_.jpg",
+                director: "Taika Waititi", runtime: "119 min", boxOffice: "$760.9M",
+                cast: [
+                    { character: "Thor", actor: "Chris Hemsworth", initial: "T" },
+                    { character: "Mighty Thor", actor: "Natalie Portman", initial: "MT" },
+                    { character: "Gorr", actor: "Christian Bale", initial: "G" }
+                ],
+                fullDescription: "Thor's retirement is interrupted by Gorr the God Butcher and he enlists help from King Valkyrie and Jane Foster who now wields Mjolnir."
+            },
+            { 
+                title: "Black Panther: Wakanda Forever", year: 2022, phase: 4, 
+                description: "The people of Wakanda fight to protect their nation in the wake of King T'Challa's death.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BNTM4NjIxNmEtYWE5NS00NDczLTkyNWQtYThhNmQyZGQzNjdkXkEyXkFqcGdeQXVyODk4OTc3MTY@._V1_FMjpg_UX1000_.jpg",
+                director: "Ryan Coogler", runtime: "161 min", boxOffice: "$859.2M",
+                cast: [
+                    { character: "Shuri", actor: "Letitia Wright", initial: "S" },
+                    { character: "Namor", actor: "Tenoch Huerta", initial: "N" },
+                    { character: "Ramonda", actor: "Angela Bassett", initial: "R" }
+                ],
+                fullDescription: "The Wakandans fight to protect their nation from intervening world powers in the wake of King T'Challa's death."
+            },
+            { 
+                title: "Ant-Man and The Wasp: Quantumania", year: 2023, phase: 5, 
+                description: "The Ant-Man family explores the Quantum Realm and face Kang the Conqueror.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BODZhNzlmOGItMWUyYS00Y2Q5LWFlNzMtM2I2NDFkM2ZkYmE1XkEyXkFqcGdeQXVyMTU5OTA4NTIz._V1_FMjpg_UX1000_.jpg",
+                director: "Peyton Reed", runtime: "125 min", boxOffice: "$476.1M",
+                cast: [
+                    { character: "Ant-Man", actor: "Paul Rudd", initial: "AM" },
+                    { character: "Wasp", actor: "Evangeline Lilly", initial: "W" },
+                    { character: "Kang", actor: "Jonathan Majors", initial: "K" }
+                ],
+                fullDescription: "The Ant-Man family explores the Quantum Realm and faces Kang the Conqueror, a time-traveling villain who threatens reality itself."
+            },
+            { 
+                title: "Guardians of the Galaxy Vol. 3", year: 2023, phase: 5, 
+                description: "The Guardians embark on a mission to protect one of their own and save the galaxy once more.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BMDgxOTdjMzYtZGQxMS00ZTAzLWI4Y2UtMTQzN2VlYjYyZWRiXkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_FMjpg_UX1000_.jpg",
+                director: "James Gunn", runtime: "150 min", boxOffice: "$845.6M",
+                cast: [
+                    { character: "Star-Lord", actor: "Chris Pratt", initial: "SL" },
+                    { character: "Rocket", actor: "Bradley Cooper", initial: "R" },
+                    { character: "Drax", actor: "Dave Bautista", initial: "D" }
+                ],
+                fullDescription: "Peter Quill rallies his team to defend the universe and rescue Rocket on a mission that could mean the end of the Guardians."
+            },
+            { 
+                title: "The Marvels", year: 2023, phase: 5, 
+                description: "Carol Danvers, Kamala Khan, and Monica Rambeau team up when their powers become entangled.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BM2U2YWU5NWMtOGI2Ni00MGMwLWFkNjItMjgyZWMxNjllNTMzXkEyXkFqcGdeQXVyMDM2NDM2MQ@@._V1_FMjpg_UX1000_.jpg",
+                director: "Nia DaCosta", runtime: "105 min", boxOffice: "$206.1M",
+                cast: [
+                    { character: "Captain Marvel", actor: "Brie Larson", initial: "CM" },
+                    { character: "Ms. Marvel", actor: "Iman Vellani", initial: "MM" },
+                    { character: "Monica Rambeau", actor: "Teyonah Parris", initial: "MR" }
+                ],
+                fullDescription: "Carol Danvers' powers become entangled with Kamala Khan and Monica Rambeau, forcing them to work together to save the universe."
+            },
+            { 
+                title: "Deadpool & Wolverine", year: 2024, phase: 5, 
+                description: "Wade Wilson teams up with a reluctant Wolverine to save his timeline from destruction.", 
+                poster: "https://m.media-amazon.com/images/M/MV5BZTk5ODY0MmQtMzA3Ni00NGY1LThiYzItZThiNjFiNDM4MTM3XkEyXkFqcGdeQXVyMTUzMTg2ODczNw@@._V1_FMjpg_UX1000_.jpg",
+                director: "Shawn Levy", runtime: "128 min", boxOffice: "$1.338B",
+                cast: [
+                    { character: "Deadpool", actor: "Ryan Reynolds", initial: "DP" },
+                    { character: "Wolverine", actor: "Hugh Jackman", initial: "W" },
+                    { character: "Cassandra Nova", actor: "Emma Corrin", initial: "CN" }
+                ],
+                fullDescription: "Wade Wilson's quiet existence crashes down when the TVA recruits him. He unites with Wolverine to save his world from destruction."
+            }
+        ];
+
+        // Character Data
+        const characters = [
+            { name: "Iron Man", actor: "Robert Downey Jr.", movies: 10, initial: "IM" },
+            { name: "Captain America", actor: "Chris Evans", movies: 11, initial: "CA" },
+            { name: "Thor", actor: "Chris Hemsworth", movies: 9, initial: "T" },
+            { name: "Hulk", actor: "Mark Ruffalo", movies: 6, initial: "H" },
+            { name: "Black Widow", actor: "Scarlett Johansson", movies: 9, initial: "BW" },
+            { name: "Hawkeye", actor: "Jeremy Renner", movies: 6, initial: "HE" },
+            { name: "Spider-Man", actor: "Tom Holland", movies: 6, initial: "SM" },
+            { name: "Doctor Strange", actor: "Benedict Cumberbatch", movies: 5, initial: "DS" },
+            { name: "Black Panther", actor: "Chadwick Boseman", movies: 4, initial: "BP" },
+            { name: "Star-Lord", actor: "Chris Pratt", movies: 5, initial: "SL" },
+            { name: "Scarlet Witch", actor: "Elizabeth Olsen", movies: 5, initial: "SW" },
+            { name: "Captain Marvel", actor: "Brie Larson", movies: 3, initial: "CM" }
+        ];
+
+        // Generate Movies
+        function generateMovies(phase = 'all') {
+            const grid = document.getElementById('moviesGrid');
+            const filteredMovies = phase === 'all' ? movies : movies.filter(m => m.phase == phase);
+            
+            grid.innerHTML = filteredMovies.map((movie, index) => `
+                <div class="movie-card" style="animation-delay: ${index * 0.05}s" onclick="openModal(${movies.indexOf(movie)})">
+                    <div class="movie-poster" style="background-image: url('${movie.poster}'); background-size: cover; background-position: center;">
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">${movie.title}</h3>
+                        <div class="movie-meta">
+                            <span class="movie-year">${movie.year}</span>
+                            <span class="movie-phase">Phase ${movie.phase}</span>
+                        </div>
+                        <p class="movie-description">${movie.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Generate Characters
+        function generateCharacters() {
+            const grid = document.getElementById('charactersGrid');
+            grid.innerHTML = characters.map((char, index) => `
+                <div class="character-card" style="animation-delay: ${index * 0.05}s">
+                    <div class="character-icon">${char.initial}</div>
+                    <h3 class="character-name">${char.name}</h3>
+                    <p class="character-actor">${char.actor}</p>
+                    <p class="character-movies">${char.movies} Appearances</p>
+                </div>
+            `).join('');
+        }
+
+        // Modal Functions
+        function openModal(index) {
+            const movie = movies[index];
+            const modal = document.getElementById('movieModal');
+            
+            document.getElementById('modalPoster').src = movie.poster;
+            document.getElementById('modalTitle').textContent = movie.title;
+            document.getElementById('modalYear').textContent = movie.year;
+            document.getElementById('modalPhase').textContent = `Phase ${movie.phase}`;
+            document.getElementById('modalDirector').textContent = movie.director;
+            document.getElementById('modalDescription').textContent = movie.fullDescription;
+            document.getElementById('modalRuntime').textContent = movie.runtime;
+            document.getElementById('modalBoxOffice').textContent = movie.boxOffice;
+            
+            // Generate cast
+            const castGrid = document.getElementById('modalCast');
+            castGrid.innerHTML = movie.cast.map(member => `
+                <div class="cast-item">
+                    <div class="cast-avatar">${member.initial}</div>
+                    <div class="cast-character">${member.character}</div>
+                    <div class="cast-actor">${member.actor}</div>
+                </div>
+            `).join('');
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('movieModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        document.getElementById('movieModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal on ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Filter Phase
+        function filterPhase(phase) {
+            document.querySelectorAll('.phase-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            generateMovies(phase);
+        }
+
+        // Scroll animations
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight - 100;
+                if (isVisible) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Initialize
+        window.addEventListener('scroll', handleScrollAnimation);
+        window.addEventListener('load', () => {
+            generateMovies();
+            generateCharacters();
+            handleScrollAnimation();
+        });
+    </script>
+</body>
+</html>

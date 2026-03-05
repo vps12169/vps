@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dark Knight Trilogy | Gotham's Legacy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&family=Rajdhani:wght@300;400;600;700&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bat-black: #0D0D0D;
+            --bat-darker: #050505;
+            --bat-gray: #1A1A1A;
+            --bat-gold: #D4AF37;
+            --bat-yellow: #FFD700;
+            --bat-blue: #1E3A5F;
+            --bat-text: #E0E0E0;
+            --bat-text-dim: #888;
+            --bat-accent: #C19B4F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bat-black);
+            color: var(--bat-text);
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Gotham texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 50% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.5) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Noise texture */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(13, 13, 13, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--bat-gold);
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--bat-gold), transparent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--bat-text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--bat-gold);
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--bat-gold);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0D0D0D 0%, #1A1A1A 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40 Z' fill='%23D4AF37' opacity='0.02'/%3E%3C/svg%3E");
+            background-size: 400px 400px;
+            animation: batSignal 60s linear infinite;
+        }
+
+        @keyframes batSignal {
+            from { background-position: 0 0; }
+            to { background-position: 400px 400px; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 1000px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 6rem;
+            font-weight: 900;
+            letter-spacing: 12px;
+            margin-bottom: 1rem;
+            color: var(--bat-gold);
+            text-shadow: 
+                0 0 30px rgba(212, 175, 55, 0.6),
+                0 5px 15px rgba(0, 0, 0, 0.8);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 30px rgba(212, 175, 55, 0.6), 0 5px 15px rgba(0, 0, 0, 0.8); }
+            100% { text-shadow: 0 0 50px rgba(212, 175, 55, 0.9), 0 5px 20px rgba(0, 0, 0, 0.8); }
+        }
+
+        .hero-subtitle {
+            font-family: 'Teko', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 6px;
+            color: var(--bat-text-dim);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero-tagline {
+            font-size: 1.3rem;
+            color: var(--bat-text);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.3rem 3.5rem;
+            background: linear-gradient(135deg, var(--bat-gold) 0%, var(--bat-accent) 100%);
+            color: var(--bat-black);
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border: 2px solid var(--bat-gold);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: -80px auto 100px;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--bat-gray) 0%, var(--bat-black) 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--bat-gold);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.3);
+        }
+
+        .stat-number {
+            font-family: 'Teko', sans-serif;
+            font-size: 4rem;
+            color: var(--bat-gold);
+            margin-bottom: 0.5rem;
+            display: block;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--bat-text);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            letter-spacing: 6px;
+            margin-bottom: 1rem;
+            color: var(--bat-gold);
+            text-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: var(--bat-text-dim);
+            letter-spacing: 2px;
+        }
+
+        /* Movies Grid */
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .movie-card {
+            background: var(--bat-gray);
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            overflow: hidden;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .movie-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .movie-card:hover::before {
+            opacity: 1;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--bat-gold);
+            box-shadow: 0 30px 60px rgba(212, 175, 55, 0.4);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, var(--bat-gray), var(--bat-black));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .movie-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .movie-card:hover .movie-poster img {
+            transform: scale(1.1);
+        }
+
+        .movie-info {
+            padding: 2rem;
+            position: relative;
+        }
+
+        .movie-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            color: var(--bat-gold);
+        }
+
+        .movie-year {
+            color: var(--bat-text-dim);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .movie-description {
+            color: var(--bat-text);
+            line-height: 1.7;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .movie-box-office {
+            display: inline-block;
+            padding: 0.6rem 1.5rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--bat-gold);
+            color: var(--bat-gold);
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.97);
+            z-index: 2000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--bat-gray);
+            max-width: 1100px;
+            width: 100%;
+            border: 3px solid var(--bat-gold);
+            position: relative;
+            box-shadow: 0 30px 80px rgba(212, 175, 55, 0.5);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--bat-gold);
+            border: none;
+            color: var(--bat-black);
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+
+        .modal-close:hover {
+            background: var(--bat-yellow);
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            position: relative;
+            height: 500px;
+            background: var(--bat-darker);
+            overflow: hidden;
+        }
+
+        .modal-poster {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.5;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, var(--bat-gray) 0%, transparent 100%);
+        }
+
+        .modal-title-container {
+            position: absolute;
+            bottom: 30px;
+            left: 40px;
+            right: 40px;
+        }
+
+        .modal-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            color: var(--bat-gold);
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .modal-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .meta-label {
+            color: var(--bat-text-dim);
+        }
+
+        .meta-value {
+            color: var(--bat-gold);
+            font-weight: 700;
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        .modal-section {
+            margin-bottom: 30px;
+        }
+
+        .modal-section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            color: var(--bat-gold);
+        }
+
+        .modal-description {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--bat-text);
+            margin-bottom: 2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            background: var(--bat-black);
+            padding: 1.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .info-label {
+            font-size: 0.9rem;
+            color: var(--bat-text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            font-size: 1.4rem;
+            color: var(--bat-text);
+            font-weight: 600;
+        }
+
+        .cast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 2rem;
+        }
+
+        .cast-item {
+            text-align: center;
+        }
+
+        .cast-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--bat-gold), var(--bat-accent));
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Teko', sans-serif;
+            font-size: 2.5rem;
+            color: var(--bat-black);
+            font-weight: 700;
+            border: 3px solid var(--bat-gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .cast-character {
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: var(--bat-gold);
+            font-size: 1.1rem;
+        }
+
+        .cast-actor {
+            color: var(--bat-text-dim);
+            font-size: 1rem;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: linear-gradient(135deg, var(--bat-black) 0%, var(--bat-gray) 100%);
+            padding: 80px 2rem;
+            text-align: center;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            margin: 100px 0;
+        }
+
+        .quote {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .quote-text {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--bat-gold);
+            margin-bottom: 2rem;
+            font-style: italic;
+            line-height: 1.6;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .quote-author {
+            font-size: 1.3rem;
+            color: var(--bat-text-dim);
+            letter-spacing: 2px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bat-darker);
+            padding: 60px 2rem;
+            text-align: center;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--bat-gold);
+            margin-bottom: 1rem;
+            font-weight: 900;
+        }
+
+        .footer-text {
+            color: var(--bat-text-dim);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .modal-title {
+                font-size: 2rem;
+            }
+
+            .modal-body {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2.5rem;
+                letter-spacing: 6px;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">THE DARK KNIGHT</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#trilogy">Trilogy</a></li>
+                <li><a href="#legacy">Legacy</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>THE DARK KNIGHT TRILOGY</h1>
+            <p class="hero-subtitle">Christopher Nolan's Masterpiece</p>
+            <p class="hero-tagline">"It's not who I am underneath, but what I do that defines me."</p>
+            <a href="#trilogy" class="cta-button">Enter Gotham</a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats">
+        <div class="stat-card">
+            <span class="stat-number">3</span>
+            <span class="stat-label">Epic Films</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">$2.5B</span>
+            <span class="stat-label">Box Office</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">11</span>
+            <span class="stat-label">Academy Awards</span>
+        </div>
+    </div>
+
+    <!-- Movies Section -->
+    <section id="trilogy">
+        <div class="section-header">
+            <h2 class="section-title">THE TRILOGY</h2>
+            <p class="section-subtitle">Three Films That Changed Cinema Forever</p>
+        </div>
+
+        <div class="movies-grid" id="moviesGrid">
+            <!-- Movies will be dynamically generated -->
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <div class="quote-section">
+        <div class="quote">
+            <p class="quote-text">"Why do we fall? So we can learn to pick ourselves up."</p>
+            <p class="quote-author">— Thomas Wayne</p>
+        </div>
+    </div>
+
+    <!-- Movie Modal -->
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            
+            <div class="modal-header">
+                <img class="modal-poster" id="modalPoster" src="" alt="">
+                <div class="modal-overlay"></div>
+                <div class="modal-title-container">
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <div class="modal-meta">
+                        <div class="modal-meta-item">
+                            <span class="meta-label">Year:</span>
+                            <span class="meta-value" id="modalYear"></span>
+                        </div>
+                        <div class="modal-meta-item">
+                            <span class="meta-label">Director:</span>
+                            <span class="meta-value" id="modalDirector"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Synopsis</h3>
+                    <p class="modal-description" id="modalDescription"></p>
+                </div>
+
+                <div class="modal-section">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Runtime</div>
+                            <div class="info-value" id="modalRuntime"></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Box Office</div>
+                            <div class="info-value" id="modalBoxOffice"></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Budget</div>
+                            <div class="info-value" id="modalBudget"></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Rating</div>
+                            <div class="info-value" id="modalRating"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3 class="modal-section-title">Cast</h3>
+                    <div class="cast-grid" id="modalCast"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">GOTHAM'S LEGACY</div>
+            <p class="footer-text">
+                Christopher Nolan's Dark Knight Trilogy redefined superhero cinema,<br>
+                delivering a gritty, realistic, and emotionally powerful take on the Batman legend.<br>
+                These three films stand as a testament to masterful storytelling and cinematic excellence.
+            </p>
+            <p class="footer-text">
+                © 2024 Warner Bros. Entertainment Inc. This is a fan tribute site.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Movie Data
+        const movies = [
+            {
+                title: "Batman Begins",
+                year: 2005,
+                description: "After training with his mentor, Batman begins his fight to free crime-ridden Gotham City from corruption.",
+                poster: "https://m.media-amazon.com/images/M/MV5BOTY4YjI2N2MtYmFlMC00ZjcyLTg3YjEtMDQyM2ZjYzQ5YWFkXkEyXkFqcGdeQXVyMTQxNzMzNDI@._V1_FMjpg_UX1000_.jpg",
+                director: "Christopher Nolan",
+                runtime: "140 min",
+                boxOffice: "$373.7M",
+                budget: "$150M",
+                rating: "8.2/10",
+                cast: [
+                    { character: "Batman", actor: "Christian Bale", initial: "BB" },
+                    { character: "Ra's al Ghul", actor: "Liam Neeson", initial: "RG" },
+                    { character: "Scarecrow", actor: "Cillian Murphy", initial: "SC" },
+                    { character: "Alfred", actor: "Michael Caine", initial: "A" },
+                    { character: "Rachel Dawes", actor: "Katie Holmes", initial: "RD" },
+                    { character: "Jim Gordon", actor: "Gary Oldman", initial: "JG" }
+                ],
+                fullDescription: "Driven by tragedy, billionaire Bruce Wayne dedicates his life to uncovering and defeating the corruption that plagues his home, Gotham City. Unable to work within the system, he instead creates a new identity, a symbol of fear for the criminal underworld - The Batman. After training with the League of Shadows, Bruce returns to Gotham and confronts the Scarecrow and Ra's al Ghul, who plan to destroy the city. With the help of allies like Jim Gordon and Lucius Fox, Batman begins his war on crime, facing his fears and learning what it truly means to be a hero."
+            },
+            {
+                title: "The Dark Knight",
+                year: 2008,
+                description: "When the menace known as the Joker wreaks havoc and chaos on Gotham, Batman must accept one of the greatest tests.",
+                poster: "https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_FMjpg_UX1000_.jpg",
+                director: "Christopher Nolan",
+                runtime: "152 min",
+                boxOffice: "$1.006B",
+                budget: "$185M",
+                rating: "9.0/10",
+                cast: [
+                    { character: "Batman", actor: "Christian Bale", initial: "BB" },
+                    { character: "Joker", actor: "Heath Ledger", initial: "J" },
+                    { character: "Harvey Dent", actor: "Aaron Eckhart", initial: "HD" },
+                    { character: "Alfred", actor: "Michael Caine", initial: "A" },
+                    { character: "Rachel Dawes", actor: "Maggie Gyllenhaal", initial: "RD" },
+                    { character: "Jim Gordon", actor: "Gary Oldman", initial: "JG" }
+                ],
+                fullDescription: "Batman raises the stakes in his war on crime with the help of Lieutenant Jim Gordon and District Attorney Harvey Dent. Together, they work to dismantle the remaining criminal organizations that plague Gotham. The partnership proves effective, but they soon find themselves prey to a reign of chaos unleashed by a rising criminal mastermind known to the terrified citizens of Gotham as the Joker. The Joker's anarchic scheme tests Batman's moral limits, forcing him to make impossible choices between saving lives and upholding justice. Heath Ledger's iconic performance as the Joker earned him a posthumous Academy Award."
+            },
+            {
+                title: "The Dark Knight Rises",
+                year: 2012,
+                description: "Eight years after the Joker's reign of chaos, Batman is forced out of exile to save Gotham from the terrorist Bane.",
+                poster: "https://m.media-amazon.com/images/M/MV5BMTk4ODQzNDY3Ml5BMl5BanBnXkFtZTcwODA0NTM4Nw@@._V1_FMjpg_UX1000_.jpg",
+                director: "Christopher Nolan",
+                runtime: "164 min",
+                boxOffice: "$1.081B",
+                budget: "$250M",
+                rating: "8.4/10",
+                cast: [
+                    { character: "Batman", actor: "Christian Bale", initial: "BB" },
+                    { character: "Bane", actor: "Tom Hardy", initial: "B" },
+                    { character: "Catwoman", actor: "Anne Hathaway", initial: "CW" },
+                    { character: "Alfred", actor: "Michael Caine", initial: "A" },
+                    { character: "Miranda Tate", actor: "Marion Cotillard", initial: "MT" },
+                    { character: "John Blake", actor: "Joseph Gordon-Levitt", initial: "JB" }
+                ],
+                fullDescription: "Despite his tarnished reputation after the events of The Dark Knight, which saw him take the fall for Harvey Dent's crimes, Batman feels compelled to intervene to assist the city and its police force, which is struggling to cope with Bane's plans to destroy the city. Bruce Wayne has been a recluse for eight years, but when the terrorist Bane arrives in Gotham, Bruce must don the cape and cowl once more. Bane proves to be Batman's most formidable adversary yet, breaking him physically and spiritually before taking over Gotham. Batman must rise from the depths to save his city one final time in this epic conclusion to the trilogy."
+            }
+        ];
+
+        // Generate Movies
+        function generateMovies() {
+            const grid = document.getElementById('moviesGrid');
+            
+            grid.innerHTML = movies.map((movie, index) => `
+                <div class="movie-card" onclick="openModal(${index})">
+                    <div class="movie-poster">
+                        <img src="${movie.poster}" alt="${movie.title}">
+                    </div>
+                    <div class="movie-info">
+                        <h3 class="movie-title">${movie.title}</h3>
+                        <div class="movie-year">${movie.year}</div>
+                        <p class="movie-description">${movie.description}</p>
+                        <div class="movie-box-office">${movie.boxOffice} Worldwide</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Modal Functions
+        function openModal(index) {
+            const movie = movies[index];
+            const modal = document.getElementById('movieModal');
+            
+            document.getElementById('modalPoster').src = movie.poster;
+            document.getElementById('modalTitle').textContent = movie.title;
+            document.getElementById('modalYear').textContent = movie.year;
+            document.getElementById('modalDirector').textContent = movie.director;
+            document.getElementById('modalDescription').textContent = movie.fullDescription;
+            document.getElementById('modalRuntime').textContent = movie.runtime;
+            document.getElementById('modalBoxOffice').textContent = movie.boxOffice;
+            document.getElementById('modalBudget').textContent = movie.budget;
+            document.getElementById('modalRating').textContent = movie.rating;
+            
+            // Generate cast
+            const castGrid = document.getElementById('modalCast');
+            castGrid.innerHTML = movie.cast.map(member => `
+                <div class="cast-item">
+                    <div class="cast-avatar">${member.initial}</div>
+                    <div class="cast-character">${member.character}</div>
+                    <div class="cast-actor">${member.actor}</div>
+                </div>
+            `).join('');
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('movieModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        document.getElementById('movieModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal on ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Initialize
+        window.addEventListener('load', () => {
+            generateMovies();
+        });
+    </script>
+</body>
+</html>
